@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>灾害科普对话游戏</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.4.0/dist/axios.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1E40AF',
+                        secondary: '#0EA5E9',
+                        danger: '#EF4444',
+                        success: '#10B981',
+                        warning: '#F59E0B',
+                        dark: '#1F2937',
+                        light: '#F3F4F6'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        'bubble': '12px',
+                    },
+                    boxShadow: {
+                        'bubble': '0 2px 12px rgba(0,0,0,0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        /* 聊天界面样式 */
+        .chat-container {
+            position: relative;
+            margin: 2rem auto;
+            max-width: 800px;
+        }
+
+        .ai-bubble-container {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .ai-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+  
+    background-image: url('images/OIP-C.jpg'); /* 更改 */
+    background-size: cover; /* 覆盖整个容器 */
+    background-position: center; /* 居中显示 */
+    display: flex; /* 保留原有布局属性 */
+    align-items: center;
+    justify-content: center;
+    font-size: 24px; /* 若无需文本，可删除 */
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+        .ai-bubble {
+            background-color: #FFFFFF;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+            padding: 16px 20px;
+            line-height: 1.6;
+            position: relative;
+            max-width: calc(100% - 60px);
+        }
+
+        .ai-bubble::before {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-top: 10px solid transparent;
+            border-right: 15px solid #FFFFFF;
+            border-bottom: 10px solid transparent;
+            left: -15px;
+            top: 20px;
+        }
+
+        .user-input-area {
+            background-color: #FFFFFF;
+            border-radius: 24px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+            padding: 8px 12px;
+            display: flex;
+            gap: 12px;
+            width: 70%;
+            margin: 0 auto;
+        }
+
+        #chat-input {
+            flex-grow: 1;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            color: #333333;
+        }
+
+        #chat-send {
+            background-color: #1E40AF;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 18px;
+            padding: 8px 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        #chat-send:hover {
+            background-color: #1A338D;
+        }
+
+        /* 其他原有样式 */
+        #footer{ font-size:14px; text-align: center; }
+        #homeback { padding: 10px 20px; color: white; text-align: center; text-decoration: none; display: inline-block; z-index: 1; }
+        #homeback a { color: inherit; text-decoration: none; }
+        #homeback a:hover{ color:  #F5A623; }
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .bg-gradient-primary {
+                background: linear-gradient(135deg, #1E40AF 0%, #3B82F6 100%);
+            }
+            .transition-transform-opacity {
+                transition: transform 0.3s ease, opacity 0.3s ease;
+            }
+            .hover-scale {
+                transition: transform 0.2s ease;
+            }
+            .hover-scale:hover {
+                transform: scale(1.03);
+            }
+            .achievement-badge {
+                position: relative;
+                overflow: hidden;
+            }
+            .achievement-badge::after {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 3px;
+                background: linear-gradient(90deg, #F59E0B, #EF4444, #10B981, #0EA5E9);
+            }
+            .achievement-locked {
+                filter: grayscale(100%);
+                opacity: 0.7;
+            }
+            .pulse {
+                animation: pulse 2s infinite;
+            }
+            @keyframes pulse {
+                0% { transform: scale(1); }
+                50% { transform: scale(1.05); }
+                100% { transform: scale(1); }
+            }
+            .btn-primary {
+                @apply bg-primary hover:bg-primary/90 text-white font-bold py-3 px-8 rounded-full shadow-lg transform hover:scale-105 transition-all duration-300 flex items-center justify-center;
+            }
+            .dialog-option {
+                @apply w-full bg-gray-100 hover:bg-gray-200 text-left p-4 rounded-lg transition-colors text-gray-800;
+            }
+            .feedback-success {
+                @apply bg-green-50 border-l-4 border-green-500 text-green-700;
+            }
+            .feedback-moderate {
+                @apply bg-yellow-50 border-l-4 border-yellow-500 text-yellow-700;
+            }
+            .feedback-danger {
+                @apply bg-red-50 border-l-4 border-red-500 text-red-700;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+    <!-- 导航栏 -->
+    <nav class="bg-[#4A90E2] text-white shadow-md sticky top-0 z-50 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div id="homeback">
+                <a href="index.html">返回首页</a>
+            </div>
+            <div class="flex items-center space-x-2">
+                <i class="fa fa-exclamation-triangle text-2xl"></i>
+                <h1 class="text-xl md:text-2xl font-bold tracking-tight">灾害科普游戏——江华的故事</h1>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button>
+                    <i></i>
+                </button>
+                <button id="achievement-btn" class="p-2 rounded-full hover:bg-white/20 transition-colors relative">
+                    <i class="fa fa-trophy"></i>
+                    <span id="new-achievement-badge" class="absolute top-0 right-0 w-3 h-3 bg-red-500 rounded-full hidden"></span>
+                </button>
+                <button id="help-btn" class="p-2 rounded-full hover:bg-white/20 transition-colors">
+                    <i class="fa fa-question-circle"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容区 -->
+    <main class="flex-grow container mx-auto px-4 py-8">
+        <!-- 欢迎屏幕 -->
+        <section id="welcome-screen" class="flex flex-col items-center justify-center min-h-[70vh] text-center">
+            <div class="max-w-2xl bg-white rounded-2xl shadow-xl p-8 transform hover:scale-105 transition-all duration-500">
+                <h2 class="text-[clamp(2rem,5vw,3rem)] font-bold text-primary mb-6">走进江华的故事</h2>
+                <p class="text-gray-700 text-lg mb-8">通过游玩严肃游戏，学习应对自然灾害的正确方法，保护自己和他人的安全。</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                    <div class="bg-red-50 border-l-4 border-red-500 p-4 rounded-r-lg">
+                        <i class="fa fa-fire text-red-500 mr-2"></i>
+                        <span>学习火灾逃生知识</span>
+                    </div>
+                    <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg">
+                        <i class="fa fa-bolt text-blue-500 mr-2"></i>
+                        <span>掌握地震应对技巧</span>
+                    </div>
+                    <div class="bg-purple-50 border-l-4 border-purple-500 p-4 rounded-r-lg">
+                        <i class="fa fa-tint text-purple-500 mr-2"></i>
+                        <span>了解山火的应急措施</span>
+                    </div>
+                    <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 rounded-r-lg">
+                        <i class="fa fa-cloud text-yellow-500 mr-2"></i>
+                        <span>应对泥石流的正确方法</span>
+                    </div>
+                </div>
+                <button id="start-btn" class="btn-primary">
+                    <span>开始游戏</span>
+                    <i class="fa fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- 游戏主界面 -->
+        <section id="game-screen" class="hidden">
+            <!-- 灾害选择界面 -->
+            <div id="disaster-selection" class="flex flex-col items-center justify-center min-h-[70vh]">
+                <h2 class="text-2xl md:text-3xl font-bold text-primary mb-8">选择灾害场景</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl">
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden hover-scale cursor-pointer" data-disaster="typhoon">
+                        <div class="h-48 bg-purple-500 relative">
+                            <img src="images/game/woodfire/A结局：你带人前冲时复燃点火球爆裂，4人面部灼伤，火势趁乱烧毁隔离带.png" alt="山火场景" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end">
+                                <h3 class="text-3xl font-bold text-white animate-pulse p-4"> 山火</h3>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <p class="text-gray-600 text-sm">掌握森林火灾来临时的防护措施和应对策略</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden hover-scale cursor-pointer" data-disaster="flood">
+                        <div class="h-48 bg-yellow-500 relative">
+                            <img src="images/game/mud/flood-step6d选择靠近溪流的下游谷底走，认为水源充足且好走.png" alt="泥石流场景" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end">
+                                <h3 class="text-3xl font-bold text-white animate-pulse p-4">泥石流</h3>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <p class="text-gray-600 text-sm">学习泥石流发生时的自救和逃生技巧</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden hover-scale cursor-pointer" data-disaster="fire">
+                        <div class="h-48 bg-red-500 relative">
+                            <img src="images/game/fire/fire-step24.png" alt="火灾场景" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end">
+                                <h3 class="text-white font-bold text-xl p-4">火灾</h3>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <p class="text-gray-600 text-sm">学习厨房起火等火灾场景的应对方法</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden hover-scale cursor-pointer" data-disaster="earthquake">
+                        <div class="h-48 bg-blue-500 relative">
+                            <img src="images/game/earthquake/eq-step8.png" alt="地震场景" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end">
+                                <h3 class="text-white font-bold text-xl p-4">地震</h3>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <p class="text-gray-600 text-sm">了解地震发生时的正确避震和逃生方法</p>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <!-- 对话界面 -->
+            <div id="dialog-container" class="hidden max-w-3xl mx-auto">
+                <div class="flex items-center mb-4">
+                    <button id="back-btn" class="text-primary hover:text-primary/80 mr-4">
+                        <i class="fa fa-arrow-left"></i>
+                    </button>
+                    <h2 id="scenario-title" class="text-xl md:text-2xl font-bold text-primary"></h2>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden mb-6">
+                    <div class="h-48 md:h-64 relative">
+                        <img id="scenario-image" src="https://picsum.photos/seed/default/600/400" alt="灾害场景" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end">
+                            <h3 id="step-title" class="text-white font-bold text-xl md:text-2xl p-4"></h3>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6">
+                        <div id="dialog-text" class="text-gray-800 mb-6 text-lg leading-relaxed"></div>
+                        
+                        <div id="options-container" class="space-y-3"></div>
+                        
+                        <div id="feedback-container" class="hidden mt-6 p-4 rounded-lg"></div>
+                    </div>
+                </div>
+                
+                <!-- 聊天界面 - 重新定位到对话容器内 -->
+               <div class="chat-container">
+    <div id="singleBubbleContainer">
+        <div class="ai-bubble-container">
+            <div class="ai-avatar"></div>
+            <div class="ai-bubble" id="ai-bubble-content">你好！我是来自未来的江华，如果你遇到了困难，想知道我是如何在灾害面前化险为夷的吗？尽管来问我吧！</div>
+        </div>
+    </div>
+    <!-- 用户输入区域 -->
+    <div class="user-input-area">
+        <input type="text" id="chat-input" class="flex-grow" placeholder="输入你的问题">
+        <button id="chat-send">发送</button>
+    </div>
+</div>
+                <div class="flex justify-between items-center">
+                    <div id="progress-indicator" class="text-sm text-gray-600">
+                        <span id="current-step">步骤 1</span> / <span id="total-steps">步骤 5</span>
+                    </div>
+                    <button id="restart-scenario-btn" class="text-primary hover:text-primary/80 text-sm">
+                        <i class="fa fa-refresh mr-1"></i> 重新开始
+                    </button>
+                </div>
+            </div>
+
+            <!-- 统计与成就界面 -->
+            <div id="stats-screen" class="hidden flex flex-col items-center justify-center min-h-[70vh]">
+                <h2 class="text-2xl md:text-3xl font-bold text-primary mb-8">你的成绩</h2>
+                <div class="bg-white rounded-xl shadow-lg p-6 max-w-xl w-full">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <h3 class="font-bold text-blue-600 mb-2">已完成场景</h3>
+                            <p id="completed-scenarios" class="text-2xl font-bold">0 / 4</p>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <h3 class="font-bold text-green-600 mb-2">安全结局</h3>
+                            <p id="safe-outcomes" class="text-2xl font-bold">0</p>
+                        </div>
+                        <div class="bg-yellow-50 p-4 rounded-lg">
+                            <h3 class="font-bold text-yellow-600 mb-2">相对安全结局</h3>
+                            <p id="moderate-outcomes" class="text-2xl font-bold">0</p>
+                        </div>
+                        <div class="bg-red-50 p-4 rounded-lg">
+                            <h3 class="font-bold text-red-600 mb-2">危险结局</h3>
+                            <p id="dangerous-outcomes" class="text-2xl font-bold">0</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <h3 class="font-bold text-gray-800 mb-2">已解锁成就</h3>
+                        <div id="achievements-container" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <!-- 成就将由JavaScript动态生成 -->
+                        </div>
+                    </div>
+                    
+                    <button id="back-to-menu-btn" class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-3 px-6 rounded-lg transition-colors">
+                        返回主菜单
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 帮助模态框 -->
+        <div id="help-modal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4">
+            <div class="bg-white rounded-xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto">
+                <div class="p-6 border-b">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-xl font-bold text-primary">游戏帮助</h3>
+                        <button id="close-help-btn" class="text-gray-500 hover:text-gray-700">
+                            <i class="fa fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="space-y-4">
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-2">游戏目的</h4>
+                            <p class="text-gray-600">通过互动对话学习应对自然灾害的正确方法，保护自己和他人的安全。</p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-2">如何玩</h4>
+                            <ol class="list-decimal list-inside space-y-2 text-gray-600">
+                                <li>从主菜单选择一个灾害场景</li>
+                                <li>阅读场景描述和面临的情况</li>
+                                <li>选择你认为正确的应对选项</li>
+                                <li>根据你的选择，故事会分支发展</li>
+                                <li>目标是获得安全结局，学习正确的灾害应对知识</li>
+                            </ol>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-2">结局类型</h4>
+                            <ul class="list-disc list-inside space-y-2 text-gray-600">
+                                <li><span class="text-green-600 font-medium">安全结局</span> - 选择了正确的应对方法，成功避险</li>
+                                <li><span class="text-yellow-600 font-medium">相对安全结局</span> - 部分选择正确，有一定损失但人员安全</li>
+                                <li><span class="text-red-600 font-medium">危险结局</span> - 选择错误，导致危险情况发生</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-2">成就系统</h4>
+                            <p class="text-gray-600">当你在某个灾害场景中获得安全结局时，即可解锁对应的成就徽章。</p>
+                            <p class="text-gray-600 text-sm mt-2">成就图标：<i class="fa fa-shield text-green-500"></i> 表示已解锁，<i class="fa fa-shield text-gray-400"></i> 表示未解锁</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-800 text-white py-6">
+        
+            <div id="footer">
+                &copy; 2025 灾害科普对话游戏 | 仅供学习使用
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 游戏数据
+        const gameData = {
+            fire: {
+                title: "火灾",
+                steps: [
+                    {
+                        id: "fire-step1",
+                        title: "发现火灾",
+                        description: "一天平常的下午，江华在客厅读书，突然他闻到烟味，发现厨房有火光和烟。假如你作为江华，应该怎么做才能正确处理火灾",
+                        image: "images/game/fire/fire-step20.png",
+                        options: [
+                            {
+                                text: "立即冲进厨房灭火。",
+                                nextStep: "fire-step2a"
+                            },
+                            {
+                                text: "关闭厨房门，离开房子并拨打119。",
+                                nextStep: "fire-step2b"
+                            },
+                            {
+                                text: "去洗手间拿湿毛巾捂住口鼻，然后去查看火情。",
+                                nextStep: "fire-step2c"
+                            }
+                        ]
+                    },
+                    {
+                        id: "fire-step2a",
+                        title: "冲进厨房",
+                        description: "江华立即冲进厨房，看到油锅着火，火势正在蔓延。接下来你",
+                        image: "images/game/fire/fire-step2.png",
+                        options: [
+                            {
+                                text: "用水泼灭火。",
+                                nextStep: "fire-step3a"
+                            },
+                            {
+                                text: "用锅盖盖住油锅。",
+                                nextStep: "fire-step3b"
+                            },
+                            {
+                                text: "关闭燃气阀门。",
+                                nextStep: "fire-step3c"
+                            }
+                        ]
+                    },
+                    {
+                        id: "fire-step2b",
+                        title: "正确处理",
+                        description: "江华迅速关上门，阻止了空气进入，然后跑出房子拨打119。很快消防员赶到扑灭了火。一场惊心动魄的自救冒险就这样结束了",
+                        image: "images/game/fire/fire-step3.png",
+                        options: [],
+                        feedback: {
+                            type: "success",
+                            text: "安全。由于正确处理，火灾没有蔓延，无人受伤。"
+                        },
+                        isEnding: true
+                    },
+                    {
+                        id: "fire-step2c",
+                        title: "查看火情",
+                        description: "江华用湿毛巾捂住口鼻进入厨房，但烟雾已经很浓，江华感到呼吸困难，",
+                        image: "images/game/fire/fire-step5.png",
+                        options: [
+                            {
+                                text: "继续尝试灭火。",
+                                nextStep: "fire-step3d"
+                            },
+                            {
+                                text: "放弃灭火，赶紧撤离。",
+                                nextStep: "fire-step3e"
+                            }
+                        ]
+                    },
+                    {
+                        id: "fire-step3a",
+                        title: "错误操作",
+                        description: "江华用水泼向油锅，结果引起爆燃，火势瞬间变大，江华被严重烧伤。",
+                        image: "images/game/fire/fire-step6.png",
+                        options: [],
+                        feedback: {
+                            type: "danger",
+                            text: "危险。江华被送往医院，严重烧伤。"
+                        },
+                        isEnding: true
+                    },
+                    {
+                        id: "fire-step3b",
+                        title: "成功灭火",
+                        description: "江华用锅盖盖住油锅，火势被控制，然后关闭了燃气阀门。火灭了。",
+                        image: "images/game/fire/fire-step8.png",
+                        options: [],
+                        feedback: {
+                            type: "success",
+                            text: "安全。成功扑灭了初期火灾。"
+                        },
+                        isEnding: true
+                    },
+                    {
+                        id: "fire-step3c",
+                        title: "火势蔓延",
+                        description: "江华关闭了燃气阀门，但油锅还在燃烧，火势开始蔓延到橱柜。",
+                        image: "images/game/fire/fire-step10.png",
+                        options: [
+                            {
+                                text: "用灭火器灭火（如果有）。",
+                                nextStep: "fire-step4a"
+                            },
+                            {
+                                text: "赶紧离开。",
+                                nextStep: "fire-step4b"
+                            }
+                        ]
+                    },
+                    {
+                        id: "fire-step3d",
+                        title: "晕倒厨房",
+                        description: "江华试图继续灭火，但烟雾太大，他晕倒在了厨房，永远昏迷了过去...",
+                        image: "images/game/fire/fire-step12.png",
+                        options: [],
+                        feedback: {
+                            type: "danger",
+                            text: "危险。消防员救出，但吸入过多烟雾，住院治疗。"
+                        },
+                        isEnding: true
+                    },
+                    {
+                        id: "fire-step3e",
+                        title: "及时撤离",
+                        description: "江华放弃灭火，撤离并拨打119。消防员及时赶到灭火。",
+                        image: "images/game/fire/fire-step14.png",
+                        options: [],
+                        feedback: {
+                            type: "success",
+                            text: "安全。"
+                        },
+                        isEnding: true
+                    },
+                    {
+                        id: "fire-step4a",
+                        title: "使用灭火器",
+                        description: "找到灭火器，成功扑灭了火。",
+                        image: "images/game/fire/fire-step16.png",
+                        options: [],
+                        feedback: {
+                            type: "success",
+                            text: "安全。"
+                        },
+                        isEnding: true
+                    },
+                    {
+                        id: "fire-step4b",
+                        title: "撤离现场",
+                        description: "江华离开厨房，关上门，拨打119。消防员赶到灭火，但厨房已经烧毁。",
+                        image: "images/game/fire/fire-step18.png",
+                        options: [],
+                        feedback: {
+                            type: "moderate",
+                            text: "相对安全（财产损失，但人安全）。"
+                        },
+                        isEnding: true
+                    }
+                ]
+            },
+            earthquake: {
+                title: "地震",
+                steps: [
+                    {
+                        id: "earthquake-step1",
+                        title: "地震发生瞬间",
+                        description: "江华正在家中客厅看电视，突然感觉房屋剧烈晃动，吊灯不停摇摆，墙上的相框掉落。他你作为江华，会如何选择",
+                        image: "images/game/earthquake/eq-step1.png",
+                        options: [
+                            {
+                                text: "立即乘坐电梯下楼逃生。",
+                                nextStep: "earthquake-step2a"
+                            },
+                            {
+                                text: "迅速躲到桌子底下，用抱枕护住头部。",
+                                nextStep: "earthquake-step2b"
+                            },
+                            {
+                                text: "慌乱地冲向门口，试图直接跑出房子。",
+                                nextStep: "earthquake-step2c"
+                            }
+                        ]
+                    },
+                    {
+                        id: "earthquake-step2a",
+                        title: "被困电梯",
+                        description: "江华进入电梯后，地震导致电梯故障，停在楼层中间，随着余震，电梯不停晃动，他被困其中。",
+                        image: "images/game/earthquake/eq-step3.png",
+                        options: [],
+                        feedback: {
+                            type: "danger",
+                            text: "危险。等待救援时间长，且可能面临二次危险。"
+                        },
+                        isEnding: true
+                    },
+                    {
+                        id: "earthquake-step2b",
+                        title: "安全躲避",
+                        description: "江华躲在了桌子下，桌子为他提供了掩护，地震停止后，成功从家中撤离到安全地带。",
+                        image: "images/game/earthquake/eq-step5.png",
+                        options: [],
+                        feedback: {
+                            type: "success",
+                            text: "安全。正确的躲避方式。"
+                        },
+                        isEnding: true
+                    },
+                    {
+                        id: "earthquake-step2c",
+                        title: "受伤被困",
+                        description: "江华在冲向门口时，被掉落的天花板碎片砸中，摔倒在地，无法行动。他选择",
+                        image: "images/game/earthquake/eq-step6.png",
+                        options: [
+                            {
+                                text: "大声呼救，等待救援。",
+                                nextStep: "earthquake-step3a"
+                            },
+                            {
+                                text: "尝试自己站起来，继续往外跑。",
+                                nextStep: "earthquake-step3b"
+                            }
+                        ]
+                    },
+                    {
+                        id: "earthquake-step3a",
+                        title: "等待救援",
+                        description: "救援人员听到呼救声，及时将江华救出，你仅受轻伤。",
+                        image: "images/game/earthquake/eq-step9.png",
+                        options: [],
+                        feedback: {
+                            type: "moderate",
+                            text: "相对安全（受轻伤）。"
+                        },
+                        isEnding: true
+                    },
+                    {
+                        id: "earthquake-step3b",
+                        title: "伤势加重",
+                        description: "江华强行站起来，但因伤势过重，再次摔倒，头部受到更严重撞击。",
+                        image: "images/game/earthquake/eq-step10.png",
+                        options: [],
+                        feedback: {
+                            type: "danger",
+                            text: "危险。伤势加重，被送往医院抢救。"
+                        },
+                        isEnding: true
+                    }
+                ]
+            },
+            typhoon: {
+                title: "山火",
+                steps: [
+                    // 题目六：火警电话（单选）
+        {
+            id: "fire-step1",
+            title: "森林火警",
+            description: "一天，远处的山林突然燃起了熊熊大火，浓烟滚滚，火势迅速向村庄蔓延。江华立即意识到危险，首先他要做的是拨打火警电话：",
+            image: "images/game/woodfire/一天，远处的山林突然燃起了熊熊大火，浓烟滚滚，火势迅速向村庄蔓延。江华立即意识到危险，他迅速召集村民，组织大家清理房屋周围的易燃物，并挖出一条防火隔离带。他指挥年轻人用湿毛巾捂住口鼻，分组传递水桶，试图控制火势的蔓延。同时，他让老人和儿童先行撤离到安全区域。江华站在最前线，用树枝拍打火焰，尽管热浪灼人，他依然坚持指挥，直到消防直升机赶到。他的勇敢和智慧再次保护了村庄的安全.png",
+            options: [
+                { text: "12119", nextStep: "fire-step2" }, // 正确选项进入下一题
+                { text: "96119", nextStep: "fire-step1b" }, // 错误选项进入结局
+                { text: "13119", nextStep: "fire-step1c" } // 错误选项进入结局
+            ]
+        },
+        // 题目六错误结局B
+        {
+            id: "fire-step1b",
+            title: "结局：误拨消防宣传热线",
+            image: "images/game/woodfire/电话接通后被告知是消防宣传热线，转接过程延误12分钟.png",
+            feedback: { type: "danger", text: "转接延误12分钟，火势扩大烧毁3户房屋。" },
+            isEnding: true
+        },
+        // 题目六错误结局C
+        {
+            id: "fire-step1c",
+            title: "结局：报警失败",
+            image: "images/game/woodfire/多次拨打无法接通。消防队1小时后才通过其他渠道获警.png",
+            feedback: { type: "danger", text: "多次拨打无法接通,消防队1小时后才获警，过火面积增加30亩。" },
+            isEnding: true
+        },
+
+        // 题目七：初期控制（多选）
+        {
+            id: "fire-step2",
+            title: "初期火灾控制原则",
+            description: "江华决定在保障自身队伍绝对安全的前提下，组织几名自愿且有体力的队员，尝试在专业救援到来前进行一些力所能及的初期控制，延缓火势蔓延。作为懂得灭火技巧的江华，带领志愿队员接近火场边缘时，必须遵守哪些核心安全原则和采取哪些正确行动？",
+            image: "images/game/woodfire/你（江华）决定在保障自身队伍绝对安全的前提下，组织几名自愿且有体力的队员（包括你自己），尝试在专业救援到来前进行一些力所能及的初期控制，延缓火势蔓延。.png",
+            options: [
+                { text: "确保所有人始终处于上风方向（风从背后吹向火场）和靠近安全撤离路线（如无植被的裸地、道路、已烧过的区域）的位置。", nextStep: "fire-step3" },
+                { text: "集中力量在火势相对较弱、蔓延方向关键（如逼近房屋或重要设施）且安全可控的边缘地带，尝试用树枝用力拍打火焰（顺风拍打）或用铁锹铲土覆盖火苗。", nextStep: "fire-step3" },
+                { text: "指定一名队员专门负责观察整体火势、风向变化和队员状态，一旦发现火势突变（风向突变、火墙形成、爆燃）、浓烟加剧或有人不适，立即发出清晰撤退指令。", nextStep: "fire-step3" },
+                { text: "尝试直接扑打火头（火势最猛烈的前部）", nextStep: "fire-step2d" },
+                { text: "组织队员排成队从下风方向接力泼水灭火", nextStep: "fire-step2e" },
+                { text: "为了切断火路，指挥队员进入密林深处砍伐树木制造隔离带。", nextStep: "fire-step2f" },
+                { text: "时刻保持通讯畅通（对讲机、大声呼喊），队员之间保持可见距离，严禁单独行动。", nextStep: "fire-step3" }
+            ]
+        },
+        // 题目七错误结局D
+        {
+            id: "fire-step2d",
+            title: "结局：强行扑打火头",
+            description: "江华带人冲向火头，瞬间被10米高火墙包围，3人严重烧伤。",
+            image: "images/game/woodfire/江华带人冲向火头，瞬间被10米高火墙包围，3人严重烧伤.png",
+            feedback: {
+                type: "danger",
+                text: "3人重伤，火势完全失控，游戏结束。"
+            },
+            isEnding: true
+        },
+        // 题目七错误结局E
+        {
+            id: "fire-step2e",
+            title: "结局：下风处接力泼水",
+            description: "队员在下风口排成纵列传水，浓烟导致前排5人相继晕倒，队伍陷入混乱。",
+            image: "images/game/woodfire/C结局：第二批村民被浓烟逼退，混乱中踩踏导致老人脚踝骨折。火势蔓延至撤离通道。.png",
+            feedback: {
+                type: "moderate",
+                text: "5人晕倒，火势未控制，游戏结束。"
+            },
+            isEnding: true
+        },
+        // 题目七错误结局F
+        {
+            id: "fire-step2f",
+            title: "结局：密林砍树风险",
+            description: "2名村民砍树时遭遇树冠火坠落，1人腿部骨折，隔离带未起效。",
+            image: "images/game/woodfire/2名村民在密林砍树时遭遇树冠火坠落，1人腿部骨折。隔离带因位置过深未能发挥作用.png",
+            feedback: {
+                type: "moderate",
+                text: "1人骨折，火势蔓延至村庄边缘，游戏结束。"
+            },
+            isEnding: true
+        },
+
+        // 题目八：隔离带挖掘（单选）
+        {
+            id: "fire-step3",
+            title: "隔离带挖掘要点",
+            description: "江华指挥村民挖掘防火隔离带时，发现部分村民仅清理地表杂草，未处理枯枝落叶层。规范的防火隔离带应如何操作？",
+            image: "images/game/woodfire/江华指挥村民挖掘防火隔离带时，发现部分村民仅清理地表杂草，未处理枯枝落叶层。规范的防火隔离带应如何操作.png",
+            options: [
+                { text: "清除地表植被即可，宽度5米", nextStep: "fire-step3a" },
+                { text: "向下挖掘至矿物土层，移除所有可燃物，宽度至少为火焰高度的3倍（建议≥15米）", nextStep: "fire-step4" },
+                { text: "在森林边缘挖一条1米深沟", nextStep: "fire-step3c" },
+                { text: "沿火线方向砍伐10米宽树木带", nextStep: "fire-step3d" }
+            ]
+        },
+        // 题目八错误结局A
+        {
+            id: "fire-step3a",
+            title: "结局：隔离带失效",
+            description: "地下腐殖层阴燃火苗穿越隔离带，引燃村内草垛。",
+            image: "images/game/woodfire/A结局：地表杂草清除后，地下腐殖层阴燃火苗穿越隔离带，引燃村内草垛.png",
+            feedback: {
+                type: "danger",
+                text: "村内发生二次火灾，5间草房烧毁。"
+            },
+            isEnding: true
+        },
+        // 题目八错误结局C
+        {
+            id: "fire-step3c",
+            title: "结局：窄沟失效",
+            description: "强风将燃烧树枝吹过1米深沟，引燃另一侧松林，火场扩大2倍。",
+            image: "images/game/woodfire/C结局：强风将燃烧树枝吹过窄沟，引燃沟另侧松林，火场扩大2.png",
+            feedback: {
+                type: "moderate",
+                text: "火势失控，需等待直升机救援，游戏结束。"
+            },
+            isEnding: true
+        },
+        // 题目八错误结局D
+        {
+            id: "fire-step3d",
+            title: "结局：树木桥接火势",
+            description: "倒伏树木形成桥梁，火焰沿树干蔓延突破防线。",
+            image: "images/game/woodfire/D结局：倒伏树木形成桥梁，火焰沿树干蔓延突破防线.png",
+            feedback: {
+                type: "danger",
+                text: "隔离带完全失效，火势侵入村庄，游戏结束。"
+            },
+            isEnding: true
+        },
+
+        // 题目九：火势突变（单选）
+        {
+            id: "fire-step4",
+            title: "火势变化与坚守原则",
+            description: "在你们奋力扑救下，部分边缘火势得到控制，防火隔离带也初见成效。但突然一阵狂风，一处未被完全扑灭的火点复燃，火舌猛地窜高，浓烟更浓，扑打这段火线的几个村民被呛得连连后退。作为现场指挥的江华，此刻最应该做什么？",
+            image: "images/game/woodfire/在你们奋力扑救下，部分边缘火势得到控制，防火隔离带也初见成效。但突然一阵狂风，一处未被完全扑灭的火点复燃，火舌猛地窜高，浓烟更浓，扑打这段火线的几个村民被呛得连连后退。作为现场指挥的江华，此刻最应该做什么.png",
+            options: [
+                { text: "大喊：“顶住！再加把劲！压下去！”带头冲过去扑打。", nextStep: "fire-step4a" },
+                { text: "果断下令：“危险！退！快退到安全距离（如隔离带后、上风处）！用桶里的水继续远程泼湿，控制它别过来就行！等消防队！”", nextStep: "fire-step5" },
+                { text: "让被呛的村民退下休息，换另一批人上去扑打复燃点。", nextStep: "fire-step4c" },
+                { text: "自己一个人冲上去扑打复燃点，让其他人继续原任务。", nextStep: "fire-step4d" }
+            ]
+        },
+        // 题目九错误结局A
+        {
+            id: "fire-step4a",
+            title: "结局：火球爆裂",
+            description: "带人前冲时复燃点火球爆裂，4人面部灼伤，火势趁乱烧毁隔离带。",
+            image: "images/game/woodfire/A结局：你带人前冲时复燃点火球爆裂，4人面部灼伤，火势趁乱烧毁隔离带.png",
+            feedback: {
+                type: "danger",
+                text: "4人重伤，隔离带失效，游戏结束。"
+            },
+            isEnding: true
+        },
+        // 题目九错误结局C
+        {
+            id: "fire-step4c",
+            title: "结局：踩踏事故",
+            description: "第二批村民被浓烟逼退，混乱中踩踏导致老人脚踝骨折，火势蔓延至撤离通道。",
+            image: "images/game/woodfire/C结局：第二批村民被浓烟逼退，混乱中踩踏导致老人脚踝骨折。火势蔓延至撤离通道。.png",
+            feedback: {
+                type: "moderate",
+                text: "1人骨折，撤离通道受阻，游戏结束。"
+            },
+            isEnding: true
+        },
+        // 题目九错误结局D
+        {
+            id: "fire-step4d",
+            title: "结局：被困火圈",
+            description: "孤身扑火时风向突变，被困火圈，村民冒险救出导致3人轻度烧伤。",
+            image: "images/game/woodfire/A结局：你带人前冲时复燃点火球爆裂，4人面部灼伤，火势趁乱烧毁隔离带.png",
+            feedback: {
+                type: "moderate",
+                text: "3人轻伤，指挥中断，游戏结束。"
+            },
+            isEnding: true
+        },
+
+        // 题目十：配合救援（多选）
+        {
+            id: "fire-step5",
+            title: "专业救援到来与配合",
+            description: "就在你们坚守隔离带、控制火势边缘时，远处传来了消防车的警报声和直升机的轰鸣！专业救援力量终于抵达！作为在现场坚持指挥的江华，此刻应该如何配合专业消防队伍？",
+            image: "images/game/woodfire/就在你们坚守隔离带、控制火势边缘时，远处传来了消防车的警报声和直升机的轰鸣！专业救援力量终于抵达！作为在现场坚持指挥的江华，此刻应该如何配合专业消防队伍？.png",
+            options: [
+                { text: "立即高喊：“消防队来了！大家听消防员指挥！先撤到安全集合点（如之前指定的高地）清点人数！”", nextStep: "fire-step6" },
+                { text: "迅速找到消防指挥官，清晰、简短地汇报关键信息：“火源最初点（位置）、我们挖了隔离带（位置）、现在主要火头方向、是否有人员受困（确认无）、村民已撤到（地点）。”", nextStep: "fire-step6" },
+                { text: "如果需要，组织熟悉地形的村民为消防员带路，或协助搬运器材、维持水源供应等辅助工作，但严格听从消防员安排。", nextStep: "fire-step6" },             
+                { text: "继续带领村民在火场边缘扑打，觉得“我们能行”。", nextStep: "fire-step5d" },
+                { text: "围住消防员讲述详细的灭火过程。", nextStep: "fire-step5e" },
+                { text: "在安全区安抚村民，肯定大家的努力：“大家做得很好！坚持到救援来了！现在交给专业的！”", nextStep: "fire-step6" },
+            ]
+        },
+        // 题目十错误结局D
+        {
+            id: "fire-step5d",
+            title: "结局：阻碍救援通道",
+            description: "村民阻挡消防车进入通道，延误最佳灭火时机，导致小学礼堂被烧毁。",
+            image: "images/game/woodfire/村民阻挡消防车进入通道，延误最佳灭火时机，导致小学礼堂被烧毁.png",
+            feedback: {
+                type: "danger",
+                text: "重要建筑损毁，救援效率降低，游戏结束。"
+            },
+            isEnding: true
+        },
+        // 题目十错误结局E
+        {
+            id: "fire-step5e",
+            title: "结局：信息汇报延误",
+            description: "向消防队长详述2小时过程时，东北风助燃火势突破防线，新增过火面积50亩。",
+            image: "images/game/woodfire/江华向消防队长详述2小时过程时，东北风助燃火势突破防线，新增过火面积50亩.png",
+            feedback: {
+                type: "danger",
+                text: "火势扩大，新增损失严重，游戏结束。"
+            },
+            isEnding: true
+        },
+
+        // 题目十一：余火清理（多选）
+        {
+            id: "fire-step6",
+            title: "火场清理与余火监测",
+            description: "明火扑灭后，村民准备返回，但江华发现部分倒木仍有阴燃烟雾。火场清理阶段必须执行哪些措施？",
+            image: "images/game/woodfire/明火扑灭后，村民准备返回，但江华发现部分倒木仍有阴燃烟雾。火场清理阶段必须执行哪些措施？.png",
+            options: [
+                { text: "用水浇透所有冒烟点，直至无热气溢出​", nextStep: "fire-end-success" },
+                { text: "翻动灰烬层检查深层余火", nextStep: "fire-end-success" },
+                { text: "确认地表无明火即可撤离", nextStep: "fire-step6c" },
+                { text: "设置观察哨持续监测6小时以上", nextStep: "fire-end-success" },
+                { text: "用沙土覆盖烟点节省用水", nextStep: "fire-step6e" }
+            ]
+        },
+        // 题目十一错误结局C
+        {
+            id: "fire-step6c",
+            title: "结局：余火复燃",
+            description: "村民撤离后地下树根阴燃，夜间大风引燃周边林地，造成二次火灾。",
+            image: "images/game/woodfire/C结局：村民撤离后地下树根阴燃，夜间大风引燃周边林地，造成二次火灾.png",
+            feedback: {
+                type: "danger",
+                text: "二次火灾爆发，火势蔓延至邻村，游戏结束。"
+            },
+            isEnding: true
+        },
+        // 题目十一错误结局E
+        {
+            id: "fire-step6e",
+            title: "结局：焖烧起火",
+            description: "沙土覆盖处形成高温焖烧，3天后引燃相邻油松林，烧毁新造林地20亩。",
+            image: "images/game/woodfire/E结局：沙土覆盖处形成高温焖烧，3天后引燃相邻油松林，烧毁新造林地20亩.png",
+            feedback: {
+                type: "danger",
+                text: "新造林地损毁，生态损失严重，游戏结束。"
+            },
+            isEnding: true
+        },
+
+        // 成功结局
+        {
+            id: "fire-end-success",
+            title: "最终胜利",
+            description: "江华的果断行动和冷静指挥，使得整个灭火过程显得有条不紊。尽管火势凶猛，但在他的带领下，村民们没有丝毫的慌乱，反而更加团结一致。他们迅速地传递着水桶，有序地进行灭火作业，每个人都全力以赴，确保火势不会进一步蔓延。江华不断地提醒大家注意安全，同时鼓励大家坚持下去。他的坚定信念感染了每一个人，使得大家在面对这场突如其来的灾难时，能够保持镇定，共同应对。最终，在江华的指挥下，村民们成功地扑灭了大火，避免了更大的损失。这场火灾虽然给村庄带来了一定的破坏，但在江华和村民们的共同努力下，损失被控制在了最小范围内。",
+            image: "images/game/woodfire/最终，在江华的指挥下，村民们成功地扑灭了大火，避免了更大的损失。这场火灾虽然给村庄带来了一定的破坏，但在江华和村民们的共同努力下，损失被控制在了最小范围.png",
+            feedback: { type: "success", text: "成功扑灭火灾，余火监测无复燃，村庄安全！" },
+            isEnding: true
+        },
+
+
+
+
+
+                ]
+            },
+            flood: {
+                title: "泥石流",
+                steps: [
+                    {
+                        id: "flood-step1",
+                        title: "暴雨期间山区行进",
+                        description: "一场突如其来的泥石流和滑坡接连不断地发生，你们正在山路上行进，天空阴沉，连日暴雨让土壤异常松软。作为熟悉山区风险的江华，你特别警惕。你注意到前方路段一侧是风化严重的碎石坡，另一侧是深谷。此时雨势突然加大。此刻应优先采取什么预防性措施",
+                        image: "images/game/mud/flood-step1暴雨期间山区行进，不久之后，一场突如其来的泥石流和滑坡接连不断地发生，你们正在山路上行进，天空阴沉，连日暴雨让土壤异常松软。作为熟悉山区风险的江华，你特别警惕。你注意到前方路段一侧是风化严重的碎石坡，另一侧是深谷。此时雨势突然加大。此刻应优先采取什么预防性措施.png",
+                        options: [
+                            {
+                                text: "让队伍加快速度通过该危险路段",
+                                nextStep: "flood-step1a"
+                            },
+                            {
+                                text: "立即指挥队伍远离陡坡和谷底，寻找地势平缓的稳固平台暂停避雨",
+                                nextStep: "flood-step2"
+                            },
+                            {
+                                text: "派两人到坡顶观察碎石松动情况",
+                                nextStep: "flood-step1c"
+                            },
+                            {
+                                text: "让大家分散站立避免集体滑坠",
+                                nextStep: "flood-step1d"
+                            }
+                        ]
+                    },
+                    {
+                        id: "flood-step2",
+                        title: "临时避险位置选择",
+                        description: "队伍在暴雨中撤至一处相对平缓的山坡暂避，但江华发现该区域有多处细小裂缝，坡顶有孤石。选择避险位置时应选择哪个地点？",
+                        image: "images/game/mud/flood-step2临时避险位置选择，队伍在暴雨中撤至一处相对平缓的山坡暂避，但江华发现该区域有多处细小裂缝，坡顶有孤石。选择避险位置时应选择哪个地点.png",
+                        options: [
+                            {
+                                text: "坡度大于25°且表层土壤松散的斜坡",
+                                nextStep: "flood-step2a"
+                            },
+                            {
+                                text: "坡顶有悬空巨石或裂缝发育的平台",
+                                nextStep: "flood-step2b"
+                            },
+                            {
+                                text: "谷底河道转弯处",
+                                nextStep: "flood-step2c"
+                            },
+                            {
+                                text: "背靠稳固岩壁的小块平地",
+                                nextStep: "flood-step3"
+                            },
+                            {
+                                text: "远离沟谷的平缓高地（坡度<15°）",
+                                nextStep: "flood-step3"
+                            }
+                        ]
+                    },
+                    {
+                        id: "flood-step3",
+                        title: "泥石流预警信号识别",
+                        description: "突然，你听到前方山谷传来一种异常的声音，像沉闷的雷声在地下滚动，同时注意到溪水变得异常浑浊并夹杂着树枝。此刻，作为江华，你首先会联想到什么并立即采取什么行动？",
+                        image: "images/game/mud/flood-step3泥石流预警信号识别，突然，你听到前方山谷传来一种异常的声音，像沉闷的雷声在地下滚动，同时注意到溪水变得异常浑浊并夹杂着树枝。此刻，作为江华，你首先会联想到什么并立即采取什么行动.png",
+                        options: [
+                            {
+                                text: "认为只是普通山洪，让大家加快脚步通过山谷。",
+                                nextStep: "flood-step3a"
+                            },
+                            {
+                                text: "立即意识到这是泥石流的典型前兆，果断高喊：“停！可能有泥石流！快跟我向旁边高地跑！”并率先向山坡侧上方移动。",
+                                nextStep: "flood-step4"
+                            },
+                            {
+                                text: "让大家原地蹲下，捂住头，等待声音过去。",
+                                nextStep: "flood-step3c"
+                            },
+                            {
+                                text: "独自跑到前方高处查看情况，确认后再通知大家。",
+                                nextStep: "flood-step3d"
+                            }
+                        ]
+                    },
+                    {
+                        id: "flood-step4",
+                        title: "泥石流路径中紧急避险",
+                        description: "在撤离路上，前方山谷传来轰隆巨响！你看到泥石夹杂着巨石正从山坡冲下，堵塞了你们计划撤离的路线！面对突发的泥石流/滑坡危险，熟悉地形的江华，你该如何带领大家脱险？",
+                        image: "images/game/mud/flood-step4泥石流路径中紧急避险.png",
+                        options: [
+                            {
+                                text: "立即带领队伍向泥石流/滑坡路径的两侧（垂直于流动方向）的高地撤离。",
+                                nextStep: "flood-step5"
+                            },
+                            {
+                                text: "顺着山坡向下跑，试图跑到更开阔的谷底。",
+                                nextStep: "flood-step4b"
+                            },
+                            {
+                                text: "尝试直接横穿正在流动的泥石流区域，觉得速度够快就能冲过去。",
+                                nextStep: "flood-step4c"
+                            },
+                            {
+                                text: "利用携带的绳索或寻找坚固的木棍/树干，在确保固定牢靠的前提下，帮助大家通过危险或湿滑地段。",
+                                nextStep: "flood-step5"
+                            },
+                            {
+                                text: "大声提醒每个人注意脚下湿滑和可能的落石，并不断回头确认队伍人员是否跟上。",
+                                nextStep: "flood-step5"
+                            },
+                            {
+                                text: "为了加快速度，让大家分散行动，各自寻找安全路径。",
+                                nextStep: "flood-step4f"
+                            },
+                            {
+                                text: "停留在看起来暂时安全的低洼处躲避。",
+                                nextStep: "flood-step4g"
+                            }
+                        ]
+                    },
+                    {
+                        id: "flood-step5",
+                        title: "泥石流后安全转移路线选择",
+                        description: "泥石流主峰过去，流动减弱，但前方道路被完全堵塞，无法通行。你们需要寻找新的安全路线转移。地形复杂，部分区域仍有零星落石。作为熟悉地形且需要带领大家脱险的江华，在选择新路线时，哪一项原则是你必须优先考虑的？",
+                        image: "images/game/mud/flood-step5泥石流后安全转移路线选择.png",
+                        options: [
+                            {
+                                text: "选择看起来最短、最省力的路线，尽快离开当前区域。",
+                                nextStep: "flood-step6a"
+                            },
+                            {
+                                text: "选择远离泥石流沟道、滑坡痕迹、松散堆积物，并且植被茂密、山体稳固的高地路线。即使绕远或更费力，也要确保路线本身安全可靠。",
+                                nextStep: "flood-step6"
+                            },
+                            {
+                                text: "选择沿着山脊线走，认为视野最好最安全。",
+                                nextStep: "flood-step6c"
+                            },
+                            {
+                                text: "D.选择靠近溪流的下游谷底走，认为水源充足且好走。",
+                                nextStep: "flood-step6d"
+                            }
+                        ]
+                    },
+                    {
+                        id: "flood-step6",
+                        title: "逃离成功",
+                        description: "江华凭借他对地形的深刻了解和丰富的经验，带领着大家巧妙地避开了那些危险的区域。他利用手中的绳索和一些简易的支撑物，巧妙地帮助大家安全地通过了那些充满危险的地带，确保了每个人的生命安全。在那条泥泞的山路上，他不断地大声呼喊，提醒着每个人注意脚下，他的声音在山谷间回荡，仿佛是守护神的呼唤，引导着人们一步步走向安全的彼岸。他不时地回头确认每个人是否跟上队伍，眼神中充满了对生命的尊重和对自然的敬畏，仿佛在告诉大家，无论面对多么恶劣的环境，只要团结一心，就一定能战胜困难。",
+                        image: "images/game/mud/flood-step6逃离成功.png",
+                        options: [],
+                        feedback: {
+                            type: "success",
+                            text: "安全。顺利脱险。"
+                        },
+                        isEnding: true
+
+                    },
+                    {
+                        id: "flood-step1a",
+                        title: "突发崩塌",
+                        description: "一位队员通过时不幸被落石砸中身亡...",
+                        image: "images/game/mud/flood-step1a突发崩塌.png",
+                        options: [],
+                        feedback: {
+                            type: "danger",
+                            text: "失去同伴。请重新游玩"
+                        },
+                        isEnding: true
+                    },
+                    {
+                        id: "flood-step1c",
+                        title: "突发崩塌",
+                        description: "两位队员观察时不幸被落石砸中身亡...",
+                        image: "images/game/mud/flood-step1c突发崩塌,两位队员观察时不幸被落石砸中身亡.png",
+                        options: [],
+                        feedback: {
+                            type: "danger",
+                            text: "失去同伴。请重新游玩"
+                        },
+                        isEnding: true
+                    },
+                    {
+                        id: "flood-step1d",
+                        title: "应急不及",
+                        description: "团队互救能力削弱，发生滑坡，队伍应急不及时，你失去了意识...",
+                        image: "images/game/mud/flood-step1d应急不及团队互救能力削弱，发生滑坡，队伍应急不及时，你失去了意识...你不幸死亡。请重新游玩.png",
+                        options: [],
+                        feedback: {
+                            type: "danger",
+                            text: "你不幸死亡。请重新游玩"
+                        },
+                        isEnding: true
+                    },
+                    {
+                        id: "flood-step2a",
+                        title: "土壤松散",
+                        description: "土壤松散，你不小心踩滑，陷入昏迷，无力引导大家...",
+                        image: "images/game/mud/flood-step2a土壤松散.png",
+                        options: [],
+                        feedback: {
+                            type: "danger",
+                            text: "你失去意识。请重新游玩"
+                        },
+                        isEnding: true
+                    },
+                    {
+                        id: "flood-step2b",
+                        title: "悬空巨石",
+                        description: "一块大石头落下，队伍伤亡惨重...",
+                        image: "images/game/mud/flood-step2b悬空巨石.png",
+                        options: [],
+                        feedback: {
+                            type: "danger",
+                            text: "失去同伴。请重新游玩"
+                        },
+                        isEnding: true
+                    },
+                    {
+                        id: "flood-step2c",
+                        title: "泥石流",
+                        description: "这是泥石流主流道，走在这里不会有什么好下场...",
+                        image: "images/game/mud/flood-step2c泥石流，这是泥石流主流道，走在这里不会有什么好下场.png",
+                        options: [],
+                        feedback: {
+                            type: "danger",
+                            text: "请重新游玩"
+                        },
+                        isEnding: true
+                    },
+                    {
+                        id: "flood-step3a",
+                        title: "不普通的山洪",
+                        description: "队伍伤亡惨重",
+                        image: "images/game/mud/flood-step3a不普通的山洪，队伍伤亡惨重.png",
+                        options: [],
+                        feedback: {
+                            type: "danger",
+                            text: "失去同伴。请重新游玩"
+                        },
+                        isEnding: true
+                    },
+                    {
+                        id: "flood-step3c",
+                        title: "滞留危险",
+                        description: "错误的决定使得队伍暴露在危险当中",
+                        image: "images/game/mud/flood-step3c滞留危险，错误的决定使得队伍暴露在危险当中.png",
+                        options: [],
+                        feedback: {
+                            type: "danger",
+                            text: "失去同伴。请重新游玩"
+                        },
+                        isEnding: true
+                    },
+                    {
+                        id: "flood-step3d",
+                        title: "不幸遇害",
+                        description: "离开团队不是个明智的决定",
+                        image: "images/game/mud/flood-step3d不幸遇害离开团队不是个明智的决定.png",
+                        options: [],
+                        feedback: {
+                            type: "danger",
+                            text: "你不幸死亡。请重新游玩"
+                        },
+                        isEnding: true
+                    },
+                    {
+                        id: "flood-step4b",
+                        title: "最危险区域",
+                        description: "最糟糕的决定，队伍被暴露在泥石流冲刷中",
+                        image: "images/game/mud/flood-step4b最危险区域，最糟糕的决定，队伍被暴露在泥石流冲刷中.png",
+                        options: [],
+                        feedback: {
+                            type: "danger",
+                            text: "请重新游玩"
+                        },
+                        isEnding: true
+                    },
+                    {
+                        id: "flood-step4c",
+                        title: "愚蠢的抉择",
+                        description: "队伍被泥石流淹没...",
+                        image: "images/game/mud/flood-step4c愚蠢的抉择，队伍被泥石流淹没.png",
+                        options: [],
+                        feedback: {
+                            type: "danger",
+                            text: "情况危急，生死未卜。"
+                        },
+                        isEnding: true
+                    },
+                    {
+                        id: "flood-step4f",
+                        title: "失踪",
+                        description: "你永远和队友失去了联系",
+                        image: "images/game/mud/flood-step4f失踪你永远和队友失去了联系.png",
+                        options: [],
+                        feedback: {
+                            type: "success",
+                            text: "请重新游玩"
+                        },
+                        isEnding: true
+                    },
+                    {
+                        id: "flood-step4g",
+                        title: "被泥石流卷走",
+                        description: "看起来安全不是真正的安全...",
+                        image: "images/game/mud/flood-step4g被泥石流卷走,看起来安全不是真正的安全.png",
+                        options: [],
+                        feedback: {
+                            type: "danger",
+                            text: "请重新游玩"
+                        },
+                        isEnding: true
+                    },
+                    {
+                        id: "flood-step5a",
+                        title: "安全第一",
+                        description: "路线的安全性是压倒一切的首要考量标准，而你做出了错误的决定",
+                        image: "images/game/mud/flood-step5a安全第一,路线的安全性是压倒一切的首要考量标准，而你做出了错误的决定.png",
+                        options: [],
+                        feedback: {
+                            type: "danger",
+                            text: "请重新游玩"
+                        },
+                        isEnding: true
+                    },
+                    {
+                        id: "flood-step5c",
+                        title: "滚石风险",
+                        description: "你被落下的滚石砸中",
+                        image: "images/game/mud/flood-step5c滚石风险,你被落下的滚石砸中.png",
+                        options: [],
+                        feedback: {
+                            type: "danger",
+                            text: "请重新游玩"
+                        },
+                        isEnding: true
+                    },
+                    {
+                        id: "flood-step5d",
+                        title: "被泥石流卷走",
+                        description: "溪流是泥石流的汇集地，所以这不是个好决定",
+                        image: "images/game/mud/flood-step5d被泥石流卷走,溪流是泥石流的汇集地，所以这不是个好决定.png",
+                        options: [],
+                        feedback: {
+                            type: "danger",
+                            text: "请重新游玩"
+                        },
+                        isEnding: true
+                    }
+                ]
+            }
+        };
+
+        // 游戏状态 - 初始化为全零状态
+        let gameState = {
+            currentDisaster: null,
+            currentStep: null,
+            stats: {
+                completedScenarios: {
+                    fire: false,
+                    earthquake: false,
+                    typhoon: false,
+                    flood: false
+                },
+                achievements: {
+                    fire: false,
+                    earthquake: false,
+                    typhoon: false,
+                    flood: false
+                },
+                outcomes: {
+                    success: 0,
+                    moderate: 0,
+                    danger: 0
+                }
+            },
+            newAchievement: false
+        };
+
+        // DOM 元素
+        const welcomeScreen = document.getElementById('welcome-screen');
+        const gameScreen = document.getElementById('game-screen');
+        const disasterSelection = document.getElementById('disaster-selection');
+        const dialogContainer = document.getElementById('dialog-container');
+        const statsScreen = document.getElementById('stats-screen');
+        const startBtn = document.getElementById('start-btn');
+        const backBtn = document.getElementById('back-btn');
+        const restartScenarioBtn = document.getElementById('restart-scenario-btn');
+        const backToMenuBtn = document.getElementById('back-to-menu-btn');
+        const helpBtn = document.getElementById('help-btn');
+        const closeHelpBtn = document.getElementById('close-help-btn');
+        const helpModal = document.getElementById('help-modal');
+        const achievementBtn = document.getElementById('achievement-btn');
+        const newAchievementBadge = document.getElementById('new-achievement-badge');
+        const scenarioTitle = document.getElementById('scenario-title');
+        const stepTitle = document.getElementById('step-title');
+        const dialogText = document.getElementById('dialog-text');
+        const scenarioImage = document.getElementById('scenario-image');
+        const optionsContainer = document.getElementById('options-container');
+        const feedbackContainer = document.getElementById('feedback-container');
+        const currentStepIndicator = document.getElementById('current-step');
+        const totalStepsIndicator = document.getElementById('total-steps');
+        const navbar = document.getElementById('navbar');
+        const completedScenariosEl = document.getElementById('completed-scenarios');
+        const safeOutcomesEl = document.getElementById('safe-outcomes');
+        const moderateOutcomesEl = document.getElementById('moderate-outcomes');
+        const dangerousOutcomesEl = document.getElementById('dangerous-outcomes');
+        const achievementsContainer = document.getElementById('achievements-container');
+
+        // 导航栏滚动效果
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) {
+                navbar.classList.add('py-2');
+                navbar.classList.remove('py-3');
+            } else {
+                navbar.classList.add('py-3');
+                navbar.classList.remove('py-2');
+            }
+        });
+
+        // 显示帮助模态框
+        helpBtn.addEventListener('click', () => {
+            helpModal.classList.remove('hidden');
+        });
+
+        // 关闭帮助模态框
+        closeHelpBtn.addEventListener('click', () => {
+            helpModal.classList.add('hidden');
+        });
+
+        // 声音切换
+     
+
+        // 成就按钮点击事件
+        achievementBtn.addEventListener('click', () => {
+            // 切换到统计界面
+            welcomeScreen.classList.add('hidden');
+            gameScreen.classList.remove('hidden');
+            disasterSelection.classList.add('hidden');
+            dialogContainer.classList.add('hidden');
+            statsScreen.classList.remove('hidden');
+            updateStatsUI();
+            
+            // 清除新成就提示
+            if (gameState.newAchievement) {
+                gameState.newAchievement = false;
+                newAchievementBadge.classList.add('hidden');
+            }
+        });
+
+        // 开始游戏
+        startBtn.addEventListener('click', () => {
+            welcomeScreen.classList.add('hidden');
+            gameScreen.classList.remove('hidden');
+            disasterSelection.classList.remove('hidden');
+        });
+
+        // 返回主菜单
+        backBtn.addEventListener('click', () => {
+            dialogContainer.classList.add('hidden');
+            disasterSelection.classList.remove('hidden');
+        });
+
+        // 重新开始场景
+        restartScenarioBtn.addEventListener('click', () => {
+            loadScenario(gameState.currentDisaster);
+        });
+
+        // 返回主菜单（从统计界面）
+        backToMenuBtn.addEventListener('click', () => {
+            statsScreen.classList.add('hidden');
+            disasterSelection.classList.remove('hidden');
+        });
+
+        // 灾害选择
+        document.querySelectorAll('[data-disaster]').forEach(el => {
+            el.addEventListener('click', () => {
+                const disasterType = el.getAttribute('data-disaster');
+                loadScenario(disasterType);
+            });
+        });
+
+        // 加载场景
+        function loadScenario(disasterType) {
+            gameState.currentDisaster = disasterType;
+            gameState.currentStep = gameData[disasterType].steps[0];
+            
+            disasterSelection.classList.add('hidden');
+            dialogContainer.classList.remove('hidden');
+            
+            updateDialogUI();
+        }
+
+        // 更新对话UI
+        function updateDialogUI() {
+            const disaster = gameData[gameState.currentDisaster];
+            const step = gameState.currentStep;
+            
+            scenarioTitle.textContent = disaster.title;
+            stepTitle.textContent = step.title;
+            dialogText.textContent = step.description;
+            scenarioImage.src = step.image;
+            
+            // 更新进度指示器
+            const stepIndex = disaster.steps.findIndex(s => s.id === step.id);
+            currentStepIndicator.textContent = `步骤 ${stepIndex + 1}`;
+            totalStepsIndicator.textContent = `步骤 ${disaster.steps.length}`;
+            
+            // 清空选项和反馈
+            optionsContainer.innerHTML = '';
+            feedbackContainer.innerHTML = '';
+            feedbackContainer.classList.add('hidden');
+            
+            // 添加选项按钮
+            if (step.options && step.options.length > 0) {
+                step.options.forEach((option, index) => {
+                    const optionBtn = document.createElement('button');
+                    optionBtn.className = 'dialog-option';
+                    optionBtn.innerHTML = `
+                        <span class="inline-block w-6 h-6 bg-primary text-white rounded-full text-center mr-2">
+                            ${String.fromCharCode(65 + index)}
+                        </span>
+                        ${option.text}
+                    `;
+                    
+                    optionBtn.addEventListener('click', () => {
+                        selectOption(option.nextStep);
+                    });
+                    
+                    optionsContainer.appendChild(optionBtn);
+                });
+            }
+            
+            // 如果是结局，显示反馈
+            if (step.feedback) {
+                let feedbackClass = '';
+                let icon = '';
+                
+                switch (step.feedback.type) {
+                    case 'success':
+                        feedbackClass = 'feedback-success';
+                        icon = 'fa-check-circle';
+                        gameState.stats.outcomes.success++;
+                        
+                        // 标记场景为已完成
+                        gameState.stats.completedScenarios[gameState.currentDisaster] = true;
+                        
+                        // 解锁成就（仅当第一次获得安全结局时）
+                        if (!gameState.stats.achievements[gameState.currentDisaster]) {
+                            gameState.stats.achievements[gameState.currentDisaster] = true;
+                            gameState.newAchievement = true;
+                            newAchievementBadge.classList.remove('hidden');
+                        }
+                        break;
+                    case 'moderate':
+                        feedbackClass = 'feedback-moderate';
+                        icon = 'fa-exclamation-circle';
+                        gameState.stats.outcomes.moderate++;
+                        
+                        // 标记场景为已完成
+                        gameState.stats.completedScenarios[gameState.currentDisaster] = true;
+                        break;
+                    case 'danger':
+                        feedbackClass = 'feedback-danger';
+                        icon = 'fa-times-circle';
+                        gameState.stats.outcomes.danger++;
+                        
+                        // 标记场景为已完成
+                        gameState.stats.completedScenarios[gameState.currentDisaster] = true;
+                        break;
+                }
+                
+                feedbackContainer.className = `mt-6 p-4 rounded-lg ${feedbackClass}`;
+                feedbackContainer.innerHTML = `
+                    <div class="flex">
+                        <div class="flex-shrink-0">
+                            <i class="fa ${icon} text-xl"></i>
+                        </div>
+                        <div class="ml-3">
+                            <h3 class="text-sm font-medium">结局</h3>
+                            <div class="mt-2 text-sm">
+                                ${step.feedback.text}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                feedbackContainer.classList.remove('hidden');
+                
+                // 显示统计按钮
+                const showStatsBtn = document.createElement('button');
+                showStatsBtn.className = 'btn-primary mt-4';
+                showStatsBtn.textContent = '查看我的成绩';
+                
+                showStatsBtn.addEventListener('click', () => {
+                    // 切换到统计界面
+                    dialogContainer.classList.add('hidden');
+                    statsScreen.classList.remove('hidden');
+                    updateStatsUI();
+                    
+                    // 清除新成就提示
+                    if (gameState.newAchievement) {
+                        gameState.newAchievement = false;
+                        newAchievementBadge.classList.add('hidden');
+                    }
+                });
+                
+                optionsContainer.appendChild(showStatsBtn);
+            }
+        }
+
+        // 选择选项
+        function selectOption(nextStepId) {
+            const disaster = gameData[gameState.currentDisaster];
+            gameState.currentStep = disaster.steps.find(s => s.id === nextStepId);
+            updateDialogUI();
+        }
+
+        // 更新统计UI
+        function updateStatsUI() {
+            const completedCount = Object.values(gameState.stats.completedScenarios).filter(Boolean).length;
+            completedScenariosEl.textContent = `${completedCount} / 4`;
+            safeOutcomesEl.textContent = gameState.stats.outcomes.success;
+            moderateOutcomesEl.textContent = gameState.stats.outcomes.moderate;
+            dangerousOutcomesEl.textContent = gameState.stats.outcomes.danger;
+            
+            // 更新成就
+            achievementsContainer.innerHTML = '';
+            
+            const achievements = [
+                { id: 'fire', name: '火灾专家', icon: 'fa-fire', color: 'text-red-500' },
+                { id: 'earthquake', name: '地震大师', icon: 'fa-bolt', color: 'text-blue-500' },
+                { id: 'typhoon', name: '台风防御者', icon: 'fa-cloud', color: 'text-yellow-500' },
+                { id: 'flood', name: '泥石流幸存者', icon: 'fa-tint', color: 'text-purple-500' }
+            ];
+            
+            achievements.forEach(achievement => {
+                const isUnlocked = gameState.stats.achievements[achievement.id];
+                
+                const achievementEl = document.createElement('div');
+                achievementEl.className = `bg-white p-3 rounded-lg text-center ${isUnlocked ? 'pulse' : 'achievement-locked'}`;
+                
+                achievementEl.innerHTML = `
+                    <div class="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-2 ${isUnlocked ? 'bg-green-50' : 'bg-gray-100'}">
+                        <i class="${achievement.icon} ${isUnlocked ? achievement.color : 'text-gray-400'} text-2xl"></i>
+                    </div>
+                    <h4 class="font-bold ${isUnlocked ? 'text-green-600' : 'text-gray-500'}">${achievement.name}</h4>
+                    <p class="text-xs mt-1 ${isUnlocked ? 'text-green-500' : 'text-gray-400'}">
+                        ${isUnlocked ? '已解锁' : '未解锁'}
+                    </p>
+                `;
+                
+                achievementsContainer.appendChild(achievementEl);
+            });
+        }
+
+        // 初始化
+        function init() {
+            // 重置游戏状态（确保每次打开页面都是全新状态）
+            gameState = {
+                currentDisaster: null,
+                currentStep: null,
+                stats: {
+                    completedScenarios: {
+                        fire: false,
+                        earthquake: false,
+                        typhoon: false,
+                        flood: false
+                    },
+                    achievements: {
+                        fire: false,
+                        earthquake: false,
+                        typhoon: false,
+                        flood: false
+                    },
+                    outcomes: {
+                        success: 0,
+                        moderate: 0,
+                        danger: 0
+                    }
+                },
+                newAchievement: false
+            };
+            
+            // 更新新成就提示
+            newAchievementBadge.classList.add('hidden');
+            
+            // 初始化统计界面
+            updateStatsUI();
+        }
+
+        // 启动游戏
+        init()
+
+
+
+// 调用阿里云大模型的函数
+async function getBotResponse(userInput) {
+    const url = '/api/game';
+    
+    const data = {
+        input: {
+            prompt: userInput
+        },
+        parameters: {},
+        debug: {}
+    };
+    
+    try {
+        const response = await fetch(url, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+        });
+        
+        if (response.ok) {
+            const result = await response.json();
+            return result.output?.text || '抱歉，没有获取到有效的回答。';
+        } else {
+            console.error(`API 返回非成功状态码: ${response.status}`);
+            const errorData = await response.json();
+            console.error(`API 返回内容:`, errorData);
+            return '抱歉，API 调用失败，请稍后再试。';
+        }
+    } catch (error) {
+        console.error(`调用大模型时出错: ${error.message}`);
+        return '抱歉，发生了网络错误，请稍后再试。';
+    }
+}
+
+
+// 处理聊天发送事件
+document.getElementById('chat-send').addEventListener('click', async function() {
+    const chatInput = document.getElementById('chat-input');
+    const userInput = chatInput.value.trim();
+    // 清空输入框
+        chatInput.value = '';
+    if (userInput) {
+       //提示正在思考
+       // 创建包含头像和气泡的容器
+            const aiBubbleWrapper = document.createElement('div');
+            aiBubbleWrapper.className = 'ai-bubble-container'; // 使用新的容器类
+            
+            // 创建小人头像
+            const aiAvatar = document.createElement('div');
+            aiAvatar.className = 'ai-avatar';
+            
+            
+            // 创建AI气泡
+            const aiBubble = document.createElement('div');
+            aiBubble.className = 'ai-bubble';
+            aiBubble.textContent = "(江华正在思考中...)";
+             // 清空之前的AI回复
+        const bubbleContainer = document.getElementById('singleBubbleContainer');
+        bubbleContainer.innerHTML = ''; 
+            // 组合元素
+            aiBubbleWrapper.appendChild(aiAvatar);
+            aiBubbleWrapper.appendChild(aiBubble);
+            bubbleContainer.appendChild(aiBubbleWrapper);
+        
+        // 获取大模型回复
+        try {
+            const botResponse = await getBotResponse(userInput);
+            
+            // 创建包含头像和气泡的容器
+            const aiBubbleWrapper = document.createElement('div');
+            aiBubbleWrapper.className = 'ai-bubble-container'; // 使用新的容器类
+            
+            // 创建小人头像
+            const aiAvatar = document.createElement('div');
+            aiAvatar.className = 'ai-avatar';
+            
+            
+            // 创建AI气泡
+            const aiBubble = document.createElement('div');
+            aiBubble.className = 'ai-bubble';
+            aiBubble.textContent = botResponse;
+             // 清空之前的AI回复
+        const bubbleContainer = document.getElementById('singleBubbleContainer');
+        bubbleContainer.innerHTML = ''; 
+            // 组合元素
+            aiBubbleWrapper.appendChild(aiAvatar);
+            aiBubbleWrapper.appendChild(aiBubble);
+            bubbleContainer.appendChild(aiBubbleWrapper);
+            
+        } catch (error) {
+            // 显示错误消息
+            const errorBubble = document.createElement('div');
+            errorBubble.className = 'ai-bubble text-red-500';
+            errorBubble.textContent = '抱歉，获取回复时出错，请稍后再试。';
+            document.getElementById('singleBubbleContainer').appendChild(errorBubble);
+        }  
+    }
+});
+    </script>
+</body>
+</html>

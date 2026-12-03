@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自然灾害科普学习平台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑", sans-serif;
+        }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+            background-color: #f0f8ff;
+        }
+
+        /* 左侧导航栏样式 */
+        .sidebar {
+            width: 200px;
+            background-color: #4A90E2;
+            padding: 20px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+        }
+         .sidebar h5 a{
+            text-decoration: none;;
+         }
+         .sidebar h5 a:hover{
+            color: #F5A623;
+         }
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        .sidebar a.active,
+        .sidebar a:hover {
+            background-color: #357ab7;
+        }
+
+        /* 右侧内容区样式 */
+        .main-content {
+            flex-grow: 1;
+            padding: 30px;
+        }
+
+        .chapter {
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        h1, h2 {
+            color: #4A90E2;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            border-bottom: 2px solid #4A90E2;
+            padding-bottom: 8px;
+        }
+
+        .key-point {
+            color: #2c6cb0;
+            margin-left: 20px;
+            line-height: 1.6;
+        }
+
+        .case {
+            margin: 15px 0;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-left: 3px solid #4A90E2;
+        }
+
+        .question {
+            color: #4A90E2;
+            font-weight: 500;
+            margin: 15px 0;
+        }
+
+        .button {
+            display: inline-block;
+            background-color: #4A90E2;
+            color: white;
+            padding: 8px 20px;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-top: 20px;
+        }
+
+        .button:hover {
+            background-color: #357ab7;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h5 style="color:rgb(184, 184, 184);text-align:center;"><a href="index.html">返回首页</a></h5>
+        <h1 style="color:white;text-align:center;margin-bottom:30px;">灾害科普</h1>
+        
+        <a href="#earthquake" class="active">地震灾害知多少</a>
+        <a href="#flood">洪水防范与自救</a>
+        <a href="#forest-fire">森林火灾避险指南</a>
+        <a href="#comprehensive">自然灾害综合防御</a>
+    </div>
+
+    <div class="main-content">
+        
+        <!-- 第一章：地震 -->
+        <div class="chapter" id="earthquake">
+            <h2>第一章 地震灾害知多少</h2>
+            <p><strong>核心知识：</strong></p>
+            <div class="key-point">
+                <h3>地震预警的重要性</h3>
+                <p>提前几秒预警即可显著降低伤亡率：</p>
+                <ul>
+                    <li>预警3秒减少14%伤亡，10秒减少39%，20秒减少63%（数据来源：《地震篇问答》）</li>
+                    <li class="case">案例：2014年云南鲁甸地震，民众提前10秒收到预警成功避险</li>
+                </ul>
+            </div>
+
+            <div class="key-point">
+                <h3>如何快速获取地震预警</h3>
+                <p>✅ <strong>手机设置指南</strong>：</p>
+                <ul>
+                    <li>华为/荣耀：设置→安全→应急预警通知→地震预警</li>
+                    <li>小米：手机管家→家人关怀→地震预警</li>
+                    <li>其他品牌：搜索“地震预警”APP下载</li>
+                </ul>
+            </div>
+
+            <div class="key-point">
+                <h3>震后自救黄金法则</h3>
+                <p><strong>被困时：存体力、传信号、等救援</strong></p>
+                <ul>
+                    <li>敲击管道发出“三短三长三短”国际求救信号</li>
+                    <li>避免频繁呼喊，保存体力等待救援</li>
+                </ul>
+            </div>
+
+            <div class="question">
+                ❓ 为什么地震时不能躲进衣柜？<br>
+                <em>答案：重心高易倾倒，视野受阻不利逃生</em>
+            </div>
+             <a href="konwledge_base/earthquake.html" class="button">立即学习</a>
+            <a href="test base/test-earthquake.html" class="button">点击测试</a>
+        </div>
+
+        <!-- 第二章：洪水 -->
+        <div class="chapter" id="flood">
+            <h2>第二章 洪水防范与自救</h2>
+            <p><strong>核心知识：</strong></p>
+            <div class="key-point">
+                <h3>洪水成因与预警分级</h3>
+                <p>夏季强降雨是主因，7-9月降水量占全年70%（《洪涝篇》数据）</p>
+                <p><strong>预警颜色含义</strong>：</p>
+                <ul>
+                    <li>红色预警：3小时内降雨量≥100毫米，需立即避险</li>
+                </ul>
+            </div>
+
+            <div class="key-point">
+                <h3>洪水逃生关键技巧</h3>
+                <p>🚀 <strong>高处转移优先</strong>：</p>
+                <ul>
+                    <li>迅速到山坡、楼顶等高地，利用门板、木床等漂浮物</li>
+                    <li class="case">警示：勿游泳转移，远离高压线（全球洪灾电击伤亡占比15%）</li>
+                </ul>
+            </div>
+
+            <div class="key-point">
+                <h3>灾后健康防护</h3>
+                <p>✅ <strong>饮水安全</strong>：</p>
+                <ul>
+                    <li>优先喝瓶装水，井水需消毒后使用</li>
+                    <li>食物生熟分开，剩菜彻底加热</li>
+                </ul>
+            </div>
+
+            <div class="question">
+                ❓ 为什么暴雨时不能在大树下避雨？<br>
+                <em>答案：易遭雷击</em>
+            </div>
+            <a href="konwledge_base/flood.html" class="button">立即学习</a>
+
+            <a href="test base/test-flood.html" class="button">点击测试</a>
+        </div>
+
+        <!-- 第三章：森林火灾 -->
+        <div class="chapter" id="forest-fire">
+            <h2>第三章 森林火灾避险指南</h2>
+            <p><strong>核心知识：</strong></p>
+            <div class="key-point">
+                <h3>防火“十不”原则</h3>
+                <p>❌ 严禁带火种进山、野炊、烧纸等行为</p>
+                <li class="case">案例：澳大利亚2019年山火因人为疏忽引发，释放9亿吨CO₂</li>
+            </div>
+
+            <div class="key-point">
+                <h3>火场逃生策略</h3>
+                <p>🏃 <strong>逆风逃生是关键</strong>：</p>
+                <ul>
+                    <li>用湿毛巾捂住口鼻，向植被稀少的开阔地转移</li>
+                    <li>被大火包围时，可卧倒挖“安全坑”避险</li>
+                </ul>
+            </div>
+
+            <div class="key-point">
+                <h3>法律责任警示</h3>
+                <p>🔥 引发森林火灾需承担法律责任，情节严重可追究刑事责任</p>
+            </div>
+
+            <div class="question">
+                ❓ 为什么森林火灾不能顺风跑？<br>
+                <em>答案：火势蔓延速度比人快</em>
+            </div>
+
+            <a href="konwledge_base/hillfire.html" class="button">立即学习</a>
+            <a href="test base/test-hillfire.html" class="button">点击测试</a>
+        </div>
+
+       
+
+        <!-- 第四章：综合防御 -->
+        <div class="chapter" id="comprehensive">
+            <h2>第四章 自然灾害综合防御</h2>
+            <p><strong>核心知识：</strong></p>
+            <div class="key-point">
+                <h3>家庭应急包必备物品</h3>
+                <p>🎒 包含饮用水、食品、手电筒、急救药品、应急毯等</p>
+            </div>
+
+            <div class="key-point">
+                <h3>社区与城市防御措施</h3>
+                <p>🏙️ 城市内涝应对：</p>
+                <ul>
+                    <li>暴雨时避开立交桥下、下水道口，警惕“吃人”井盖</li>
+                    <li>荷兰“三角洲工程”通过堤坝和监测系统降低海洪风险</li>
+                </ul>
+            </div>
+
+            <div class="key-point">
+                <h3>心理防护要点</h3>
+                <p>😌 灾后及时寻求心理支持，避免创伤后应激障碍（PTSD）</p>
+            </div>
+
+            <div class="question">
+                ❓ 为什么地震后要远离危房？<br>
+                <em>答案：余震可能引发二次坍塌</em>
+            </div>
+
+            <a href="konwledge_base/nature.html" class="button">立即学习</a>
+            <a href="test base/test-nature.html" class="button">点击测试</a>
+        </div>
+
+    </div>
+
+    <script>
+        // 处理导航栏的active状态切换
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取所有导航链接
+            const navLinks = document.querySelectorAll('.sidebar a[href^="#"]');
+            
+            // 为每个导航链接添加点击事件
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    // 移除所有导航链接的active类
+                    navLinks.forEach(navLink => navLink.classList.remove('active'));
+                    
+                    // 为当前点击的链接添加active类
+                    this.classList.add('active');
+                });
+            });
+            
+            // 监听滚动事件，根据滚动位置更新导航栏active状态
+            window.addEventListener('scroll', function() {
+                const fromTop = window.scrollY;
+                
+                navLinks.forEach(link => {
+                    const section = document.querySelector(link.hash);
+                    
+                    if (section) {
+                        const sectionTop = section.offsetTop - 100;
+                        const sectionHeight = section.offsetHeight;
+                        
+                        if (fromTop >= sectionTop && fromTop < sectionTop + sectionHeight) {
+                            // 移除所有导航链接的active类
+                            navLinks.forEach(navLink => navLink.classList.remove('active'));
+                            
+                            // 为当前滚动到的区域对应的链接添加active类
+                            link.classList.add('active');
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

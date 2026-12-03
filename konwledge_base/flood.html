@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>洪涝灾害科普知识手册</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑", sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+         a {
+            color: #4A90E2;
+            text-decoration: none;
+        }
+        a:hover {
+            color: #F5A623;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(74, 144, 226, 0.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-size: 36px;
+            color: #4A90E2;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 18px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            color: #4A90E2;
+            border-left: 4px solid #4A90E2;
+            padding-left: 15px;
+            margin-bottom: 20px;
+        }
+
+        .question {
+            font-weight: 500;
+            color: #4A90E2;
+            margin-bottom: 10px;
+        }
+
+        .answer {
+            margin-left: 20px;
+            line-height: 1.8;
+        }
+
+        .list {
+            margin-left: 40px;
+            list-style: none;
+        }
+
+        .list li::before {
+            content: "▶";
+            color: #4A90E2;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+
+        .note {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-left: 3px solid #4A90E2;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .children-section {
+            border-top: 1px dashed #ddd;
+            padding-top: 30px;
+        }
+
+        .children-title {
+            color: #4A90E2;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            color: #666;
+        }
+
+        .warning-level {
+            padding: 8px 15px;
+            border-radius: 5px;
+            display: inline-block;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .blue { background-color: #e6f4ff; color: #165DFF; }
+        .yellow { background-color: #fff7e6; color: #FF7D00; }
+        .orange { background-color: #fff2e8; color: #FF4D4F; }
+        .red { background-color: #fff1f0; color: #F5222D; }
+
+        .case {
+            background-color: #f8f9fa;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .case-title {
+            font-weight: 500;
+            color: #4A90E2;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+              <div id="back"><a href="../learn.html">返回主菜单</a></div>
+        <div class="header">
+            <div class="logo">洪涝灾害科普小课堂</div>
+            <div class="subtitle">科学应对，守护家园</div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">洪涝灾害知识问答</h2>
+            
+            <div class="question">Q1：发生洪水的原因有哪些？</div>
+            <div class="answer">
+                <p>洪水是一个十分复杂的灾害系统，因为它的诱发因素极为广泛，水系泛滥、风暴、地震、火山爆发、海啸等都可以引发洪水，甚至人为的也可以造成洪水泛滥。洪水总是发生在人口稠密、农业垦殖度高、江河湖泊集中、降雨充沛的地方，如北半球暖温带、亚热带。</p>
+                <p>详细原因：因为在冬季受到北方的西伯利亚冷气团的控制，通常会严寒而造成极少的降水，空气通常也是比较干燥，夏季通常会受到太平洋北上的暖湿气流的影响，夏季会经常多降水；春季风比较多但是比较干燥；秋季的降热比较快温差同时也比较大，因此多年的降水量也在580毫米左右，降水量在年内分配不均匀，导致降水集中在7-9这三个月，这三个月降水量会占整年度的70%，这个期间如果遇到高强度的暴雨或受到台风影响连续的降水过程就容易引起洪涝灾害，而秋冬季温度低，蒸发量小，秋季雨水受到冻结温度上升到地表地下水冻结成固态，和冬季降雪一起在春天回暖时就会形成春涝。</p>
+            </div>
+
+            <div class="question">Q2：洪水自救常识有哪些？</div>
+            <div class="answer">
+                <ul class="list">
+                    <li>在暴雨季节，及时关注天气预报，了解天气变化，做到早知道，早预防。</li>
+                    <li>如果连降暴雨的话，最容易暴发山洪灾害，所以应该趁早转移到安全的区域。</li>
+                    <li>如果洪水来的过于猛烈，来不及转移的话，就要立即爬到大树上，楼顶等比较高而牢固的建筑物上，暂时避开危险，然后耐心等待救援。</li>
+                    <li>如果被洪水包围了，没有救援时，可以利用门板，木床等能够漂浮的东西做好自己转移，但要在洪水已经减缓的情况下进行。</li>
+                    <li>在没有救援人员到来，也没有漂浮物转移的情况下，切不可单身下水游泳转移，会给自己带来很大的不确定的危险。</li>
+                </ul>
+            </div>
+
+            <div class="question">Q3：洪灾严重的地区有哪些？</div>
+            <div class="answer">
+                <p>全球范围内，洪灾多发地区包括：</p>
+                <ul class="list">
+                    <li>东南亚：如孟加拉国、越南、泰国等</li>
+                    <li>南亚：印度恒河平原</li>
+                    <li>中国：长江流域、黄河流域、珠江流域等</li>
+                    <li>美国：密西西比河流域</li>
+                    <li>欧洲：多瑙河流域、莱茵河流域</li>
+                </ul>
+                <p>中国洪灾较为严重的城市包括武汉、南京、广州、杭州、成都等。</p>
+            </div>
+
+            <div class="question">Q4：中国的城市为何总内涝？</div>
+            <div class="answer">
+                <ul class="list">
+                    <li>城市地理位置因素</li>
+                    <li>城市水文条件</li>
+                    <li>城市地表下渗能力低</li>
+                    <li>城市下水道不足</li>
+                    <li>城市的阻岛效应</li>
+                    <li>其他因素</li>
+                </ul>
+                <p>不过，下水道好的国家也免不了内涝；及时关注预警，并采取避险措施可减轻人员伤亡。</p>
+            </div>
+
+            <div class="question">Q5：暴雨预警发布后，公众该怎么办？</div>
+            <div class="answer">
+                <div class="warning-level blue">蓝色预警</div>
+                <p>12小时内降雨量将达50毫米以上，或者已达50毫米以上且降雨可能持续。</p>
+                <p>暴雨来临时，最好待在屋里，远离窗户，在室外不要在大树底下避雨，不要拿着金属物品及接打手机，以防雷击。</p>
+                
+                <div class="warning-level yellow">黄色预警</div>
+                <p>6小时内降雨量将达50毫米以上，或者已达50毫米以上且降雨可能持续。</p>
+                <p>尽量避免车辆在积水中行驶，检查城市、农田、鱼塘排水系统，采取必要的排涝措施。</p>
+                
+                <div class="warning-level orange">橙色预警</div>
+                <p>3小时内降雨量将达50毫米以上，或者已达50毫米以上且降雨可能持续。</p>
+                <p>暴雨可能已经或即将导致江河湖泊水位上涨，地面交通中断、输电线路中断等灾害，应立即寻找安全建筑回避，等待降雨停止。</p>
+                
+                <div class="warning-level red">红色预警</div>
+                <p>3小时内降雨量将达100毫米以上，或者已达100毫米以上且降雨可能持续。</p>
+                <p>暴雨可能已经或即将导致江河湖泊水位上涨，地面交通中断、输电线路中断等灾害，应立即寻找安全建筑回避，等待降雨停止。</p>
+            </div>
+
+            <div class="question">Q6：如何避险自救？</div>
+            <div class="answer">
+                <div class="case">
+                    <div class="case-title">案例：2012年7月，北京及其周边地区遭遇61年来最强暴雨洪涝灾害。一男子溺亡于广渠门桥下的深水中。</div>
+                    <p class="list">自救指南：涨水时，弃车逃跑。被困在车中时，可用工具等敲碎车窗。</p>
+                </div>
+                
+                <div class="case">
+                    <div class="case-title">案例：2014年3月南方暴雨，东莞一女子掉入下水井丧生。</div>
+                    <p class="list">自救指南：下大暴雨时，排水管可能从明流变成有压流，容易把井盖顶开，此时水面上会形成漩涡，行人应注意路面情况。</p>
+                </div>
+                
+                <div class="case">
+                    <div class="case-title">案例：2001年，韩国首尔发生触电而亡的21人中，有19位在暴雨中急于回家的路上，因街头路灯电路或电线失灵使周边水体带电而丧命。</div>
+                    <p class="list">暴雨期间电线杆可能会有漏电情况，使得周围水体带电，但水体电场是一个向外衰减的电场，越远离危险越小。如脚下感到发麻，应立刻止步后退。若看到有人触电倒入水中，不要无绝缘防护就进入水中救人，可以找带钩的长杆将人拉出带电区域。</p>
+                </div>
+                
+                <div class="case">
+                    <div class="case-title">案例：2010年甘肃省舟曲县城突降特大暴雨，引发多地发生山洪泥石流灾害。</div>
+                    <p class="list">迅速转移到安全的高地。特别警惕远处传来的土石崩落、洪水咆哮等异常声响，发现泥石流、滑坡袭来时，马上向沟岸两侧高处跑。避灾场地应选择在新城区而地面土石完整稳定，无流水冲刷的地段。</p>
+                </div>
+                
+                <div class="case">
+                    <div class="case-title">案例：2013年6月30日，鄂尔多斯出现暴雨、冰雹等强对流天气，东胜区发生内涝，因城区部分建筑体倒塌，低洼处平房浸水造成8人死亡。</div>
+                    <p class="list">若洪水进屋，首先应拉掉电闸，逃跑时不要沿着行洪道方向跑，要向两侧快速躲避，或向较高地转移，若无法逃跑则可爬上房梁、屋顶等高处避险。</p>
+                </div>
+                
+                <div class="case">
+                    <div class="case-title">案例：2013年5月16日，大雨突袭厦门，前埔旧货市场涨水。</div>
+                    <p class="list">当水漫地下商场时，应迅速断电，打开应急灯，并且地下商场修建时应建有很多临时出口，当灾害发生时利于群众疏散。</p>
+                </div>
+                
+                <div class="case">
+                    <div class="case-title">案例：北京721暴雨洪灾后，肠道类传染病，接触性传染病和病媒类传染病人数直线增加。</div>
+                    <p class="list">洪水过后，避免饮用未煮沸的生水。食物要生热分开，剩食用前要加热。尽量少食用易滋生致病菌的食物。接触洪水时应穿上雨鞋防护。</p>
+                </div>
+            </div>
+
+            <div class="question">Q7：洪涝灾害后生活用水怎么处理？</div>
+            <div class="answer">
+                <p>家庭用水消毒：</p>
+                <ul class="list">
+                    <li>优先选择饮用瓶装水。如无瓶装水，则应煮沸后饮用。</li>
+                    <li>若缸（桶）水较清澈，可直接消毒处理后使用。若很混浊，可经自然澄清或用明矾混凝沉淀后再消毒。</li>
+                    <li>手压井水的消毒方法同缸（桶）水消毒处理。</li>
+                </ul>
+            </div>
+
+            <div class="question">Q8：洪灾灾害后饮水安全健康要注意什么？</div>
+            <div class="answer">
+                <ul class="list">
+                    <li>不喝生水，不喝来源不明或被污染的水。</li>
+                    <li>尽量喝烧开的水、瓶装水、净化设备现场制备或送来的桶装水。</li>
+                    <li>不用来源不明或被污染的水漱口、洗菜等。</li>
+                    <li>缸、桶、盆等盛水器具要经常消毒，消毒后用干净的水冲洗。</li>
+                    <li>自觉保护生活饮用水水源及其周围环境，在指定地点堆放生活垃圾、倾倒生活污水和粪便。</li>
+                </ul>
+            </div>
+
+            <div class="question">Q9：灾后个人住宅的环境卫生如何处置？</div>
+            <div class="answer">
+                <p>① 检查房屋的结构是否损坏</p>
+                <p>洪水过后返回家园前，需预先检查房屋结构损毁情况，确定房屋处于安全状态后再进入。提前给房间通风，并检查是否存在松散脱落的电源线和是否有气体泄漏。不要进入被洪水淹没的地下室，以防止触电危险。</p>
+                
+                <p>② 清除房内积水</p>
+                <p>洪水过后尽快清除所有积水。地下室的水如果积存较多，需要根据情况分批抽出。如果积水表面有石油类物质存在，需先联系专业人员将其去除之后，再清除积水。</p>
+                
+                <p>③ 做好房屋内清洁</p>
+                <p>全面消毒：洪水过后，房屋需进行全面彻底的清洁和消毒之后再入住。彻底清洁墙壁、家用电器、地板、家具等较为坚硬的表面，并用热水和普通清洁剂配制的溶液擦拭。清洗所有柔软织物，包括床品、衣物、儿童玩具等。房屋清洁过程中及结束后，可用风扇等增加空气流通。清洁房屋后所穿衣物需仔细清洁与消毒。</p>
+                <p>霉菌清除：平整硬墙面去除霉菌，可用铲子铲除，并用肥皂和清水擦拭清洁。混凝土等粗糙表面可用硬毛刷刷除，并用肥皂和清水擦拭清洁。如果霉菌生长面积过大，可向疾控机构等专业技术机构寻求帮助。清除霉菌时，宜配戴手套、口罩和防护眼镜，并开窗通风。</p>
+                <p>生活用水处理：打开水龙头，放出管道内滞留水，直到生活饮用水的颜色变成无色和无异味。将热水器的水温升高至60℃，并打开热水龙头放出热水管道内的滞留水，持续1个小时，以彻底清除热水管道内的污染。</p>
+                
+                <p>④ 餐、饮具消毒及食品安全</p>
+                <p>餐、饮具清洗后首选煮沸消毒，煮沸时间应在15分钟以上。也可使用消毒剂进行浸泡消毒，浸泡后用清洁水冲洗干净。及时处理被洪水浸泡过或腐败变质的食品，不食用任何被洪水浸泡过的食品。可蒸煮食品应充分加热后食用。</p>
+            </div>
+
+            <div class="question">Q10：遇到洪涝怎么办？</div>
+            <div class="answer">
+                <p>高出转移：如果时间充裕应按照路线有组织有秩序地向山坡、高地等处转移。</p>
+                <p>水上转移：在受到洪涝包围的情况下，要尽可能利用船只、木排、门板、木床等做水上转移。来不及转移时，要立即爬上屋顶、楼房高层、大树、高墙做暂时避险等待救援。</p>
+                <p>寻求救援：有通讯条件，可向当地政府和防汛部门报告洪涝态势和受困情况，寻求救援；无通讯条件，可制造烟火、挥动颜色鲜艳的衣物或集体同声呼救，不断向外界发出紧急求助信号。</p>
+                <div class="note">注意：不要游泳转移！不可触摸或接触高压线铁塔、电线，防止触电！</div>
+            </div>
+
+            <div class="question">Q11：遇到泥石流怎么办？</div>
+            <div class="answer">
+                <ul class="list">
+                    <li>往平整高地躲避：要到平整安全的高地进行躲避，不要在陡峻的山坡下面躲避，不要爬到树上躲避。</li>
+                    <li>往两侧跑：在河边时，要往河两边跑；在山谷徒步时，要往与泥石流呈垂直方向的两边山坡上面爬。</li>
+                </ul>
+            </div>
+
+            <div class="question">Q12：遇到山体滑坡怎么办？</div>
+            <div class="answer">
+                <ul class="list">
+                    <li>往两侧跑：往山坡两侧稳定地区逃离，不要向滑坡体上方或下方逃离。</li>
+                    <li>躲在结实障碍物下：当无法逃离时，应迅速抱住身边的树木等固定物体，躲避在结实的障碍物下，注意保护好头部。</li>
+                </ul>
+                <div class="note">注意：发现山体滑坡停止后，不可立即返回！</div>
+            </div>
+
+            <div class="question">Q13：遇到山体崩塌怎么办？</div>
+            <div class="answer">
+                <ul class="list">
+                    <li>往两侧跑：位于崩塌体底部，迅速向崩塌体两侧逃生；位于崩塌体顶部，迅速向崩塌体后方或两侧逃生。</li>
+                </ul>
+            </div>
+
+            <div class="question">Q14：山体滑坡的前兆有哪些？</div>
+            <div class="answer">
+                <ul class="list">
+                    <li>堵塞多年的泉水有复活现象，或者出现泉水突然干枯，井水位突变等类似的异常现象。</li>
+                    <li>滑坡体前缘坡脚处，土体出现上隆现象，这是滑坡明显的向前推挤现象。有岩石开裂或被剪切挤压的音响。</li>
+                    <li>滑坡体前部出现横向及纵向放射状裂缝，它反映了滑坡体向前推挤并受到阻碍，已进入临滑状态。</li>
+                    <li>滑坡体四周岩体会出现小型崩塌和松弛现象。滑坡后缘的裂缝急剧扩展，并从裂缝中冒出热气或冷风。</li>
+                </ul>
+            </div>
+
+            <div class="question">Q15：行车时遇到洪涝怎么办？</div>
+            <div class="answer">
+                <p>遇洪水时应立即弃车逃生：</p>
+                <p>洪水来临时水位迅速上升，此时应立刻弃车逃到地势比较高的地方，千万别尝试在已经被洪水淹没的公路上行驶，那样做是十分危险的。如果不小心开车到了一个被洪水淹没的地区，车辆从落入水中到沉入水底，大约需要一分到一分半的时间，此时可以尽快爬上车顶，大声呼叫救命。如果看到某个人落水，千万别贸然跳入水中去救人，正确的做法是扔给落水者一个能浮起来的东西，比如车座或塑料架，或任何能浮起来的比较大的东西。</p>
+                <p>如果与汽车一同沉入水中，应摇起车窗，并打开所有车灯，作为求救信号。如果车门打不开，一定要保证车内的人在水面以上。当水漫到下巴的位置时，车内外水压相对平衡，此时可打开车门，深吸一口气游到水面上，如果还是无法打开车门，就设法砸玻璃爬出汽车。逃生时，车内人员可以互相牵扯，这样车门既不会关上，又可以避免人被冲走。</p>
+            </div>
+
+            <div class="question">Q16：行车时遇到滑坡，泥石流怎么办？</div>
+            <div class="answer">
+                <p>遇泥石流避开山谷和山脊：</p>
+                <p>如果是行驶在山路上，遇见塌方或者泥石流、滑坡等，不要惊慌，注意避开山谷或者山脊，因为泥石流容易滑向山谷，山脊则有可能会塌方，当然，最好的方法是弃车往山腰高处跑。</p>
+                <p>遇塌方时切不可强行通过：</p>
+                <p>如果在行车途中遇到了塌方，应该注意以下几点。在道路塌方比较严重的地区，机动车无法通行，此时应原路返回找到能够提供补给的地方，再考虑改走其它路线。如果塌方的情况不是很严重，可先探查前方道路是否能通行，千万不要尝试强行通过。</p>
+            </div>
+        </div>
+
+        <div class="children-section">
+            <h3 class="children-title">儿童版洪涝小知识</h3>
+            
+            <div class="question">Q：什么是汛期？</div>
+            <div class="answer">
+                汛期是江河里的水因为下雨、融雪等变多，水位慢慢升高的时候，就像池塘里的水满了会溢出来一样哦！
+            </div>
+
+            <div class="question">Q：雷雨天为什么不能在大树下躲雨？</div>
+            <div class="answer">
+                因为雷电会像闪电一样打下来，大树又高又大，容易被雷击中，躲在树下很危险。
+            </div>
+
+            <div class="question">Q：如果洪水来了，应该怎么办？</div>
+            <div class="answer">
+                要马上跑到高处，比如楼上、山坡上，或者用木盆、木板当小船漂浮起来。记得不要靠近河边，更不能游泳！
+            </div>
+
+            <div class="question">Q：滑坡是什么？</div>
+            <div class="answer">
+                滑坡是山上的土或石头因为雨水、地震等，像坐滑梯一样整体往山下溜下去的现象。
+            </div>
+
+            <div class="question">Q：滑坡前会有什么信号吗？</div>
+            <div class="answer">
+                会听到山上有石头“咔咔”开裂的声音，或者看到泉水突然干涸、地面鼓起大包。
+            </div>
+
+            <div class="question">Q：遇到滑坡应该往哪里跑？</div>
+            <div class="answer">
+                要往滑坡的两侧跑，千万不能往山下或山上跑，那样会被滑坡追上。
+            </div>
+
+            <div class="question">Q：泥石流是什么？</div>
+            <div class="answer">
+                泥石流是暴雨冲刷山坡后，带着泥沙、石块像洪水一样疯狂往下冲的“泥石怪兽”。
+            </div>
+
+            <div class="question">Q：泥石流来临时，为什么不能躲在树下？</div>
+            <div class="answer">
+                泥石流的力量很大，会把大树连根拔起，躲在树下会被砸到。
+            </div>
+
+            <div class="question">Q：如果遇到泥石流，应该往哪里逃？</div>
+            <div class="answer">
+                要往泥石流相反的方向，也就是两侧的高地跑，比如山坡上或者坚固的房屋里。
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>科学应对洪涝，守护美好家园</p>
+            <p>数据来源：中国气象局、应急管理部</p>
+        </div>
+    </div>
+</body>
+</html>

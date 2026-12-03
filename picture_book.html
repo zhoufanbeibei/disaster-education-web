@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电子绘本阅读</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4A90E2',
+                        accent: '#F5A623',
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .nav-link {
+                @apply py-2 px-4 text-white hover:bg-primary/80 transition-colors duration-200;
+            }
+            .chapter-link {
+                @apply py-2 px-6 text-white/90 hover:bg-primary/70 transition-colors duration-200;
+            }
+            .active-chapter {
+                @apply bg-primary/80 font-medium;
+            }
+        }
+         /* 返回顶部按钮样式 */
+        .to-top-btn {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background-color: #4A90E2;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            text-decoration: none;
+            font-weight: bold;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+        
+        .to-top-btn:hover {
+            opacity: 1;
+        }
+        
+        /* 返回底部按钮样式 */
+        .to-bottom-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background-color: #4A90E2;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            text-decoration: none;
+            font-weight: bold;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+        
+        .to-bottom-btn:hover {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-100 flex flex-col">
+    <!-- 顶部标题栏 -->
+    <header class="bg-primary text-white shadow-md">
+        <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+            <a href="index.html" class="flex items-center text-white hover:text-accent transition-colors duration-200">
+                <span>返回首页</span>
+            </a>
+            <h1 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold" style="font-size: 24px;">电子绘本</h1>
+            <div class="w-20"></div> <!-- 右侧占位，保持标题居中 -->
+        </div>
+    </header>
+
+    <div class="flex flex-1 overflow-hidden">
+        <!-- 左侧导航栏 -->
+        <aside id="sidebar" class="w-64 bg-primary text-white shadow-lg transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out fixed md:static h-[calc(100vh-4rem)] z-20 overflow-y-auto">
+            <div class="p-4">
+                <h2 class="text-xl font-bold mb-4">章节列表</h2>
+                <div class="space-y-1">
+                    <button class="chapter-btn w-full flex items-center justify-between nav-link" data-chapter="chapter1">
+                        <span>水患应对危机指南</span>
+                        <i class="fa fa-chevron-down transition-transform duration-200"></i>
+                    </button>
+                    <div class="chapter-content hidden pl-4 space-y-1" id="chapter1-content">
+                        <a href="#" class="chapter-link block" data-section="section1-1">第1节 封面&目录</a>
+                        <a href="#" class="chapter-link block" data-section="section1-2">第2节 洪涝灾害应对<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;个人应急行动</a>
+                        <a href="#" class="chapter-link block" data-section="section1-3">第3节 防溺水指南<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;溺水高风险场景</a>
+                        <a href="#" class="chapter-link block" data-section="section1-4">第4节 积水导电危机<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;真实案例警示</a>
+                    </div>
+
+                    <button class="chapter-btn w-full flex items-center justify-between nav-link" data-chapter="chapter2">
+                        <span>第二章</span>
+                        <i class="fa fa-chevron-down transition-transform duration-200"></i>
+                    </button>
+                    <div class="chapter-content hidden pl-4 space-y-1" id="chapter2-content">
+                        <a href="#" class="chapter-link block" data-section="section2-1">第1节</a>
+                        <a href="#" class="chapter-link block" data-section="section2-2">第2节</a>
+                    </div>
+
+                    <button class="chapter-btn w-full flex items-center justify-between nav-link" data-chapter="chapter3">
+                        <span>第三章</span>
+                        <i class="fa fa-chevron-down transition-transform duration-200"></i>
+                    </button>
+                    <div class="chapter-content hidden pl-4 space-y-1" id="chapter3-content">
+                        <a href="#" class="chapter-link block" data-section="section3-1">第1节</a>
+                        <a href="#" class="chapter-link block" data-section="section3-2">第2节</a>
+                        <a href="#" class="chapter-link block" data-section="section3-3">第3节</a>
+                        <a href="#" class="chapter-link block" data-section="section3-4">第4节</a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- 汉堡菜单按钮 -->
+        <!-- 汉堡菜单按钮 -->
+<button id="menu-toggle" class="fixed left-4 top-20 bg-primary text-white p-2 rounded-full shadow-lg z-30 md:hidden">
+    <i class="fa fa-bars"></i>
+</button>
+
+        <!-- 右侧内容区 -->
+        <main class="flex-1 overflow-y-auto p-4 md:p-8 bg-gray-50">
+            <div id="content-container" class="max-w-4xl mx-auto bg-white rounded-lg shadow-md p-6">
+                <!-- 默认显示内容 -->
+                <div id="default-content" class="text-center py-16">
+                    <i class="fa fa-book text-primary text-5xl mb-4"></i>
+                    <h2 class="text-2xl font-bold mb-2">欢迎电子绘本</h2>
+                    <p class="text-gray-600">请从左侧导航栏选择章节和小节开始阅读</p>
+                </div>
+
+                <!-- 第一章内容 -->
+                <div id="section1-1" class="section-content hidden">
+                    <h2 class="text-2xl font-bold mb-4 text-primary">第1节 封面&目录</h2>
+                    <div class="space-y-6">
+                        <img src="images/picture_book/brochure/br1.png" alt="第一章第1节图片1" class="w-full h-auto rounded-lg shadow-md">
+                        <img src="images/picture_book/brochure/br2.png" alt="第一章第1节图片2" class="w-full h-auto rounded-lg shadow-md">
+                        <img src="images/picture_book/brochure/br3.png" alt="第一章第1节图片3" class="w-full h-auto rounded-lg shadow-md">
+                    </div>
+                </div>
+
+                <div id="section1-2" class="section-content hidden">
+                    <h2 class="text-2xl font-bold mb-4 text-primary">第2节 洪涝灾害应对&nbsp;个人应急行动</a></h2>
+                    <div class="space-y-6">
+                        <img src="images/picture_book/brochure/br4.png" alt="第一章第2节图片1" class="w-full h-auto rounded-lg shadow-md">
+                        <img src="images/picture_book/brochure/br5.png" alt="第一章第2节图片2" class="w-full h-auto rounded-lg shadow-md">
+                        <img src="images/picture_book/brochure/br6.png" alt="第一章第2节图片3" class="w-full h-auto rounded-lg shadow-md">
+                         <img src="images/picture_book/brochure/br7.png" alt="第一章第2节图片4" class="w-full h-auto rounded-lg shadow-md">
+                    </div>
+                </div>
+
+                <div id="section1-3" class="section-content hidden">
+                    <h2 class="text-2xl font-bold mb-4 text-primary">第3节 防溺水指南&nbsp;溺水高风险场景</h2>
+                    <div class="space-y-6">
+                        <img src="images/picture_book/brochure/br8.png"  alt="第一章第3节图片1" class="w-full h-auto rounded-lg shadow-md">
+                        <img src="images/picture_book/brochure/br9.png" alt="第一章第3节图片2" class="w-full h-auto rounded-lg shadow-md">
+                        <img src="images/picture_book/brochure/br10.png" alt="第一章第3节图片3" class="w-full h-auto rounded-lg shadow-md">
+                        <img src="images/picture_book/brochure/br11.png"  alt="第一章第3节图片4" class="w-full h-auto rounded-lg shadow-md">
+                    </div>
+                </div>
+                <div id="section1-4" class="section-content hidden">
+                    <h2 class="text-2xl font-bold mb-4 text-primary">第4节 积水导电危机&nbsp;真实案例警示</h2>
+                    <div class="space-y-6">
+                        <img src="images/picture_book/brochure/br12.png" alt="第一章第4节图片1" class="w-full h-auto rounded-lg shadow-md">
+                        <img src="images/picture_book/brochure/br13.png" alt="第一章第4节图片2" class="w-full h-auto rounded-lg shadow-md">
+                        <img src="images/picture_book/brochure/br14.png" alt="第一章第4节图片3" class="w-full h-auto rounded-lg shadow-md">
+                        <img src="images/picture_book/brochure/br15.png" alt="第一章第4节图片4" class="w-full h-auto rounded-lg shadow-md">
+                        <img src="images/picture_book/brochure/br16.png" alt="第一章第4节图片4" class="w-full h-auto rounded-lg shadow-md">
+                    </div>
+                </div>
+
+                <!-- 第二章内容 -->
+                <div id="section2-1" class="section-content hidden">
+                    <h2 class="text-2xl font-bold mb-4 text-primary">第二章 第1节</h2>
+                    <div class="space-y-6">
+                        <img src="https://picsum.photos/seed/manga10/800/1200" alt="第二章第1节图片1" class="w-full h-auto rounded-lg shadow-md">
+                        <img src="https://picsum.photos/seed/manga11/800/1200" alt="第二章第1节图片2" class="w-full h-auto rounded-lg shadow-md">
+                        <img src="https://picsum.photos/seed/manga12/800/1200" alt="第二章第1节图片3" class="w-full h-auto rounded-lg shadow-md">
+                    </div>
+                </div>
+
+                <div id="section2-2" class="section-content hidden">
+                    <h2 class="text-2xl font-bold mb-4 text-primary">第二章 第2节</h2>
+                    <div class="space-y-6">
+                        <img src="https://picsum.photos/seed/manga13/800/1200" alt="第二章第2节图片1" class="w-full h-auto rounded-lg shadow-md">
+                        <img src="https://picsum.photos/seed/manga14/800/1200" alt="第二章第2节图片2" class="w-full h-auto rounded-lg shadow-md">
+                        <img src="https://picsum.photos/seed/manga15/800/1200" alt="第二章第2节图片3" class="w-full h-auto rounded-lg shadow-md">
+                        <img src="https://picsum.photos/seed/manga16/800/1200" alt="第二章第2节图片4" class="w-full h-auto rounded-lg shadow-md">
+                    </div>
+                </div>
+
+                <!-- 第三章内容 -->
+                <div id="section3-1" class="section-content hidden">
+                    <h2 class="text-2xl font-bold mb-4 text-primary">第三章 第1节</h2>
+                    <div class="space-y-6">
+                        <img src="https://picsum.photos/seed/manga17/800/1200" alt="第三章第1节图片1" class="w-full h-auto rounded-lg shadow-md">
+                        <img src="https://picsum.photos/seed/manga18/800/1200" alt="第三章第1节图片2" class="w-full h-auto rounded-lg shadow-md">
+                    </div>
+                </div>
+
+                <div id="section3-2" class="section-content hidden">
+                    <h2 class="text-2xl font-bold mb-4 text-primary">第三章 第2节</h2>
+                    <div class="space-y-6">
+                        <img src="https://picsum.photos/seed/manga19/800/1200" alt="第三章第2节图片1" class="w-full h-auto rounded-lg shadow-md">
+                        <img src="https://picsum.photos/seed/manga20/800/1200" alt="第三章第2节图片2" class="w-full h-auto rounded-lg shadow-md">
+                        <img src="https://picsum.photos/seed/manga21/800/1200" alt="第三章第2节图片3" class="w-full h-auto rounded-lg shadow-md">
+                    </div>
+                </div>
+
+                <div id="section3-3" class="section-content hidden">
+                    <h2 class="text-2xl font-bold mb-4 text-primary">第三章 第3节</h2>
+                    <div class="space-y-6">
+                        <img src="https://picsum.photos/seed/manga22/800/1200" alt="第三章第3节图片1" class="w-full h-auto rounded-lg shadow-md">
+                        <img src="https://picsum.photos/seed/manga23/800/1200" alt="第三章第3节图片2" class="w-full h-auto rounded-lg shadow-md">
+                    </div>
+                </div>
+
+                <div id="section3-4" class="section-content hidden">
+                    <h2 class="text-2xl font-bold mb-4 text-primary">第三章 第4节</h2>
+                    <div class="space-y-6">
+                        <img src="https://picsum.photos/seed/manga24/800/1200" alt="第三章第4节图片1" class="w-full h-auto rounded-lg shadow-md">
+                        <img src="https://picsum.photos/seed/manga25/800/1200" alt="第三章第4节图片2" class="w-full h-auto rounded-lg shadow-md">
+                        <img src="https://picsum.photos/seed/manga26/800/1200" alt="第三章第4节图片3" class="w-full h-auto rounded-lg shadow-md">
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+   <!-- 返回顶部按钮 -->
+    <a href="#" class="to-top-btn" aria-label="返回顶部">↑</a>
+    
+    <!-- 返回底部按钮 -->
+    <a href="#bottom" class="to-bottom-btn" aria-label="返回底部">↓</a>
+    <div id="bottom" style="height: 50px;"></div>
+    <script>
+        // 章节折叠/展开功能
+        document.querySelectorAll('.chapter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const content = document.getElementById(`${btn.dataset.chapter}-content`);
+                const icon = btn.querySelector('i');
+                
+                // 切换显示状态
+                content.classList.toggle('hidden');
+                
+                // 旋转图标
+                if (content.classList.contains('hidden')) {
+                    icon.style.transform = 'rotate(0deg)';
+                } else {
+                    icon.style.transform = 'rotate(180deg)';
+                }
+            });
+        });
+
+        // 小节内容切换功能
+        document.querySelectorAll('.chapter-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                // 移除之前的活动状态
+                document.querySelectorAll('.chapter-link').forEach(l => {
+                    l.classList.remove('active-chapter');
+                });
+                
+                // 添加当前活动状态
+                link.classList.add('active-chapter');
+                
+                // 隐藏所有内容
+                document.querySelectorAll('.section-content').forEach(section => {
+                    section.classList.add('hidden');
+                });
+                document.getElementById('default-content').classList.add('hidden');
+                
+                // 显示选中的内容
+                const sectionId = link.dataset.section;
+                document.getElementById(sectionId).classList.remove('hidden');
+                
+                // 移动端下点击后关闭侧边栏
+                if (window.innerWidth < 768) {
+                    document.getElementById('sidebar').classList.add('-translate-x-full');
+                }
+            });
+        });
+
+        // 移动端菜单切换
+        document.getElementById('menu-toggle').addEventListener('click', () => {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('-translate-x-full');
+        });
+
+        // 响应式处理
+        function handleResize() {
+            const sidebar = document.getElementById('sidebar');
+            if (window.innerWidth >= 768) {
+                sidebar.classList.remove('-translate-x-full');
+            } else if (!document.querySelector('.chapter-link.active-chapter')) {
+                sidebar.classList.add('-translate-x-full');
+            }
+        }
+
+        window.addEventListener('resize', handleResize);
+        handleResize(); // 初始化时调用一次
+    </script>
+</body>
+</html>
+    

@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>地震知识答题测试</title>
+    <style>
+             * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "微软雅黑"; min-width: 320px; }
+        .question-box { margin-bottom: 20px; padding: 15px; border: 1px solid #e0e0e0; border-radius: 5px; width: 100%; /* 确保题目区域占满容器 */}
+        .title { color: #2c3e50; font-size: 1.2rem; /* 改用rem单位 */ font-weight: bold; margin-bottom: 10px; }
+        .option { margin-left: 20px; margin-bottom: 5px; }
+        button { background-color: #3498db; color: white;  padding: 8px 16px; /* 调整内边距适配小屏幕 */border: none; border-radius: 4px; cursor: pointer; margin: 3px; /* 调整间距 */
+            font-size: 0.9rem; /* 相对字体大小 */ }
+        button:hover { background-color: #2980b9; }
+        #result { margin-top: 30px; padding: 15px; border-radius: 5px; }
+        .correct { color: #27ae60; }
+        .incorrect { color: #e74c3c; }
+        .toolbar { margin-bottom: 20px; text-align: center; }
+        nav {
+  background-color: #4A90E2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between; /* 两端对齐布局 */
+            padding: 10px 20px;
+            height: 60px;
+            position: sticky; /* 固定导航栏 */
+            top: 0;
+            z-index: 100;
+}
+#homeback {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            margin-left: 15px; /* 左侧间距 */
+}
+#homeback a {
+  color: inherit;
+  text-decoration: none;
+  font-size: 0.9rem; /* 相对字体大小 */
+            transition: color 0.3s;
+}
+#homeback a:hover{
+  color:  #F5A623;
+}
+#title{
+  text-align: center;
+font-size: 1.1rem; /* 标题字体大小 */
+  font-weight: bold;
+  color: #ffffff;
+  margin: 0;
+  position: absolute; /* 绝对定位到中间 */
+  left: 50%;
+  transform: translateX(-50%);
+}
+#container {
+      max-width: 100%; /* 容器宽度自适应 */
+            margin: 20px auto;
+            padding: 20px;
+            min-width: 300px; /* 最小容器宽度 */
+}
+ /* 返回顶部按钮样式 */
+        .to-top-btn {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background-color: #4A90E2;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            text-decoration: none;
+            font-weight: bold;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+        
+        .to-top-btn:hover {
+            opacity: 1;
+        }
+        
+        /* 返回底部按钮样式 */
+        .to-bottom-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background-color: #4A90E2;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            text-decoration: none;
+            font-weight: bold;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+        
+        .to-bottom-btn:hover {
+            opacity: 1;
+        }
+        .to-top-btn, .to-bottom-btn {
+            width: 36px; /* 缩小按钮尺寸 */
+            height: 36px;
+            line-height: 36px;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 768px) {
+            nav {
+                padding: 10px 15px;
+                height: 50px;
+            }
+            #homeback {
+                margin-left: 10px;
+            }
+            #title h1 {
+                font-size: 1rem;
+            }
+            button {
+                padding: 6px 12px;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            #homeback a {
+                font-size: 0.8rem;
+            }
+            .to-top-btn, .to-bottom-btn {
+                right: 10px;
+            }
+        }
+    </style>
+    
+</head>
+<body>
+    
+    <nav> 
+            <div id="homeback">
+    <a href="../learn.html">返回主菜单</a>
+                  </div>
+            <div id="title">
+                <h1>地震知识答题测试</h1>
+            </div>
+    </nav>
+    <!-- 工具栏 -->
+    <div class="toolbar">
+       
+        <input type="file" id="fileInput" accept=".json" style="display: none;">
+        <button onclick="startOver()">重新开始</button>
+    </div>
+    <div id="container">
+        <!-- 题目区域 -->
+    <div id="questionContainer"></div>
+    
+    <!-- 提交按钮 -->
+    <div style="text-align: center; margin: 20px 0;">
+        <button onclick="checkAnswers()">提交答卷</button>
+    </div>
+    
+    <!-- 结果展示区域 -->
+    <div id="result"></div>
+    </div>
+     <!-- 返回顶部按钮 -->
+    <a href="#" class="to-top-btn" aria-label="返回顶部">↑</a>
+    
+    <!-- 返回底部按钮 -->
+    <a href="#bottom" class="to-bottom-btn" aria-label="返回底部">↓</a>
+    <div id="bottom" style="height: 50px;"></div>
+    
+
+    <script>
+        // 默认题库（如果没有导入题库，使用此默认题库）
+        let questions = [
+        {
+            "type": "单选",
+            "title": "地震预警时间与伤亡率的关系是？",
+            "options": ["A. 正相关", "B. 负相关", "C. 无关联"],
+            "answer": "B"
+        },
+        {
+            "type": "单选",
+            "title": "华为手机开启地震预警的路径是？",
+            "options": ["A. 设置→安全→应急预警通知→地震预警", "B. 手机管家→家人关怀→地震预警", "C. 天气App→设置→地震预警"],
+            "answer": "A"
+        },
+        {
+            "type": "单选",
+            "title": "地震时最佳避震姿势是？",
+            "options": ["A. 站立不动", "B. 伏地、遮挡、手抓牢", "C. 躲入衣柜"],
+            "answer": "B"
+        },
+        {
+            "type": "单选",
+            "title": "室内避震优先选择什么区域？",
+            "options": ["A. 大开间客厅", "B. 厨房、卫生间等小开间", "C. 阳台"],
+            "answer": "B"
+        },
+        {
+            "type": "单选",
+            "title": "地震后为何不能立即使用电梯？",
+            "options": ["A. 电梯速度慢", "B. 电梯可能损坏停电", "C. 电梯收费高"],
+            "answer": "B"
+        },
+        {
+            "type": "单选",
+            "title": "户外避震应远离什么？",
+            "options": ["A. 开阔地带", "B. 高大建筑物", "C. 公园"],
+            "answer": "B"
+        },
+        {
+            "type": "单选",
+            "title": "被困废墟时如何传递信号？",
+            "options": ["A. 大声呼喊", "B. 敲击管道或墙壁", "C. 睡觉等待"],
+            "answer": "B"
+        },
+        {
+            "type": "单选",
+            "title": "地震预警的盲区范围是？",
+            "options": ["A. 震中20公里内", "B. 震中50公里内", "C. 震中100公里内"],
+            "answer": "A"
+        },
+        {
+            "type": "单选",
+            "title": "学校地震演练时应躲在哪里？",
+            "options": ["A. 课桌下", "B. 走廊", "C. 操场"],
+            "answer": "A"
+        },
+        {
+            "type": "单选",
+            "title": "地震时保护头部的常用物品是？",
+            "options": ["A. 书包", "B. 水杯", "C. 手机"],
+            "answer": "A"
+        },
+        {
+            "type": "多选",
+            "title": "地震后需注意的事项包括（可多选）",
+            "options": ["A. 搭建防震棚在安全地带", "B. 注意饮食卫生", "C. 立即返回危房取物", "D. 远离危险区域"],
+            "answer": ["A", "B", "D"]
+        },
+        {
+            "type": "多选",
+            "title": "以下属于地震次生灾害的是（可多选）",
+            "options": ["A. 火灾", "B. 海啸", "C. 房屋倒塌", "D. 毒气泄漏"],
+            "answer": ["A", "B", "D"]
+        },
+        {
+            "type": "多选",
+            "title": "行车时遇地震应采取的措施有（可多选）",
+            "options": ["A. 立即减速停车", "B. 躲在两车之间空隙", "C. 进入隧道避险", "D. 留下车钥匙"],
+            "answer": ["A", "B", "D"]
+        },
+        {
+            "type": "多选",
+            "title": "地震时正确的避震原则包括（可多选）",
+            "options": ["A. 震时就近躲避", "B. 震后快速撤离", "C. 乘坐电梯逃生", "D. 慌乱奔跑"],
+            "answer": ["A", "B"]
+        },
+        {
+            "type": "多选",
+            "title": "地震前动物可能出现的异常有（可多选）",
+            "options": ["A. 狗狂吠", "B. 鸡飞狗跳", "C. 鱼群浮出水面", "D. 鸟儿筑巢"],
+            "answer": ["A", "B", "C"]
+        },
+        {
+            "type": "判断",
+            "title": "地震时躲入衣柜是更好的选择",
+            "options": ["正确", "错误"],
+            "answer": "B"
+        },
+        {
+            "type": "判断",
+            "title": "地震预警有效范围随距离衰减",
+            "options": ["正确", "错误"],
+            "answer": "A"
+        },
+        {
+            "type": "判断",
+            "title": "地震后应立即使用电梯逃生",
+            "options": ["正确", "错误"],
+            "answer": "B"
+        },
+        {
+            "type": "判断",
+            "title": "学校地震演练时应躲在课桌下",
+            "options": ["正确", "错误"],
+            "answer": "A"
+        },
+        {
+            "type": "判断",
+            "title": "地震时最佳姿势是躺着不动",
+            "options": ["正确", "错误"],
+            "answer": "B"
+        },
+        {
+            "type": "判断",
+            "title": "户外避震应远离高大建筑物",
+            "options": ["正确", "错误"],
+            "answer": "A"
+        },
+        {
+            "type": "判断",
+            "title": "被困废墟时应频繁呼喊求救",
+            "options": ["正确", "错误"],
+            "answer": "B"
+        },
+        {
+            "type": "判断",
+            "title": "地震预警能完全消除伤亡风险",
+            "options": ["正确", "错误"],
+            "answer": "B"
+        },
+        {
+            "type": "判断",
+            "title": "余震强度通常小于主震",
+            "options": ["正确", "错误"],
+            "answer": "A"
+        },
+        {
+            "type": "判断",
+            "title": "室内避震应优先选择靠近水源的区域",
+            "options": ["正确", "错误"],
+            "answer": "A"
+        }
+    ]
+
+        
+
+        // 渲染题目
+        function renderQuestions() {
+            const container = document.getElementById("questionContainer");
+            container.innerHTML = "";
+
+            questions.forEach((question, index) => {
+                const box = document.createElement("div");
+                box.className = "question-box";
+                box.innerHTML = `
+                    <div class="title">${index + 1}. ${question.title}</div>
+                    ${renderOptions(question, index)}
+                `;
+                container.appendChild(box);
+            });
+            
+            // 为单选框添加点击事件支持取消选择
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.addEventListener('click', function(e) {
+                    if (this.wasChecked) {
+                        this.checked = false;
+                    }
+                    this.wasChecked = this.checked;
+                    
+                    document.querySelectorAll(`input[name="${this.name}"]`).forEach(r => {
+                        if (r !== this) r.wasChecked = r.checked;
+                    });
+                });
+            });
+        }
+
+        // 渲染选项
+        function renderOptions(question, index) {
+            const inputType = question.type === "多选" ? "checkbox" : "radio";
+            
+            return question.options.map((option, idx) => {
+                const name = question.type === "多选" ? `mq${index}` : `q${index}`;
+                const value = String.fromCharCode('A'.charCodeAt(0) + idx);
+                
+                return `
+                    <div class="option">
+                        <input type="${inputType}" id="${name}_${idx}" name="${name}" value="${value}">
+                        <label for="${name}_${idx}">${option}</label>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        // 检查答案
+        function checkAnswers() {
+            let score = 0;
+            const resultDiv = document.getElementById("result");
+            resultDiv.innerHTML = "";
+
+            questions.forEach((question, index) => {
+                let userAnswer = [];
+                const inputs = document.querySelectorAll(`input[name="${question.type === '多选' ? 'mq' : 'q'}${index}"]`);
+
+                if (question.type === "多选") {
+                    userAnswer = Array.from(inputs).filter(input => input.checked).map(input => input.value);
+                } else {
+                    const selected = Array.from(inputs).find(input => input.checked);
+                    userAnswer = selected ? [selected.value] : [];
+                }
+
+                const isCorrect = compareAnswers(userAnswer, question.answer);
+                if (isCorrect) score += 100 / questions.length; // 平均每题分数
+
+                resultDiv.innerHTML += `
+                    <div>${index + 1}. ${question.title} - 
+                        <span class="${isCorrect ? 'correct' : 'incorrect'}">
+                            ${isCorrect ? "✔ 正确" : "✖ 错误"}${question.answer ? ` (正确答案: ${Array.isArray(question.answer) ? question.answer.join(", ") : question.answer})` : ""}
+                        </span>
+                    </div>
+                `;
+            });
+
+            resultDiv.innerHTML += `
+                <div style="font-size: 1.5em; color: #2ecc71; margin-top: 15px; font-weight: bold;">
+                    总分：${Math.round(score)}/${100}
+                </div>
+            `;
+        }
+
+        // 答案对比函数
+        function compareAnswers(user, correct) {
+            if (Array.isArray(correct)) {
+                return user.length === correct.length && 
+                       user.every(ans => correct.includes(ans));
+            } else {
+                return user[0] === correct;
+            }
+        }
+
+        // 重新开始
+        function startOver() {
+            document.getElementById("result").innerHTML = "";
+            renderQuestions();
+        }
+
+        // 初始化渲染题目
+        renderQuestions();
+    </script>
+</body>
+</html>

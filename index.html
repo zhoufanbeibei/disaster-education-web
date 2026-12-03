@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>灾害预防科普平台 - 首页</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      /* 新增logo样式，使用transform放大显示尺寸 */
+      .logo {
+        display: flex; /* 使用flex布局 */
+        align-items: center; /* 垂直居中对齐 */
+      }
+
+      .logo img {
+        display: inline-block;
+        transform: scale(1.3); /* 相对于当前显示大小放大1.5倍 */
+        transform-origin: left center; /* 设置放大的原点为左侧中心 */
+        margin-right: 40px; /* 增加右侧间距，补偿放大后的空间 */
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <div class="nav-container">
+        <div class="logo">
+          <img src="images/logo.png" alt="防灾科普标志" /> 防灾科普
+        </div>
+        <nav class="nav-links">
+          <a href="ai-chat.html">未“语”绸缪</a>
+          <a href="generate.html">智能预防</a>
+          <a href="learn.html">知识学习</a>
+          <a href="video.html">科普视频</a>
+          <a href="picture_book.html">电子绘本</a>
+          <a href="game_v1.html">江华的故事</a>
+          <!-- 新增的国家应急广播链接 -->
+          <a
+            href="http://www.cneb.gov.cn/yjxx/?keyword=&mp=13&mc=1301&startTime=&endTime=&level=1"
+            >国家应急广播</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title">守护生命安全<br />从灾害预防开始</h1>
+        <a href="ai-chat.html" class="cta-button">立即与AI对话</a>
+        <a href="generate.html" class="cta-button">生成我的防灾方案</a>
+      </div>
+    </section>
+
+    <section class="modules">
+      <div class="module-card">
+        <div class="module-image">
+          <img src="images/1/2.png" alt="AI交互模块" />
+        </div>
+        <div class="module-content">
+          <h2 class="module-title"><a href="ai-chat.html">AI交互模块</a></h2>
+          <p>文字/语音实时对话，解答灾害预防专业问题</p>
+        </div>
+      </div>
+
+      <div class="module-card">
+        <div class="module-image">
+          <img src="images/1/3.png" alt="智能应用模块" />
+        </div>
+        <div class="module-content">
+          <h2 class="module-title"><a href="generate.html">智能应用模块</a></h2>
+          <p>输入信息生成个性化防灾建议，精准应对风险</p>
+        </div>
+      </div>
+
+      <div class="module-card">
+        <div class="module-image">
+          <img src="images/1/4.png" alt="知识学习模块" />
+        </div>
+        <div class="module-content">
+          <h2 class="module-title">知识学习模块</h2>
+          <p>
+            <a href="learn.html">章节式知识库</a> &nbsp;&nbsp;|&nbsp;&nbsp;<a
+              href="video.html"
+              >数字人视频</a
+            >
+            系统学习防灾知识
+          </p>
+        </div>
+      </div>
+
+      <div class="module-card">
+        <div class="module-image">
+          <img src="images/1/5.png" alt="趣味科普模块" />
+        </div>
+        <div class="module-content">
+          <h2 class="module-title">趣味科普模块</h2>
+          <p>
+            <a href="picture_book.html">电子绘本</a> &nbsp;&nbsp;|&nbsp;&nbsp;<a
+              href="game_v1.html"
+              >科普小游戏</a
+            >
+            儿童也能轻松学防灾
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="emergency-bar">
+      <div id="footer">&copy; 2025 灾害科普 | 仅供学习使用</div>
+    </section>
+  </body>
+</html>

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>地震科普知识手册</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑", sans-serif;
+        }
+ 
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+         a {
+            color: #4A90E2;
+            text-decoration: none;
+        }
+        a:hover {
+            color: #F5A623;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(74, 144, 226, 0.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-size: 36px;
+            color: #4A90E2;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 18px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            color: #4A90E2;
+            border-left: 4px solid #4A90E2;
+            padding-left: 15px;
+            margin-bottom: 20px;
+        }
+
+        .question {
+            font-weight: 500;
+            color: #4A90E2;
+            margin-bottom: 10px;
+        }
+
+        .answer {
+            margin-left: 20px;
+            line-height: 1.8;
+        }
+
+        .list {
+            margin-left: 40px;
+            list-style: none;
+        }
+
+        .list li::before {
+            content: "▶";
+            color: #4A90E2;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+
+        .note {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-left: 3px solid #4A90E2;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .children-section {
+            border-top: 1px dashed #ddd;
+            padding-top: 30px;
+        }
+
+        .children-title {
+            color: #4A90E2;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+         <div id="back"><a href="../learn.html">返回主菜单</a></div>
+        <div class="header">
+            <div class="logo">地震科普小课堂</div>
+            <div class="subtitle">科学防震，守护生命</div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">地震知识问答</h2>
+            
+            <div class="question">Q1：为什么地震预警信息很重要？</div>
+            <div class="answer">
+                <p>地震预警能为紧急避险争取宝贵时间，研究表明：</p>
+                <ul class="list">
+                    <li>预警3秒可减少14%伤亡，10秒减少39%，20秒减少63%，60秒减少95%伤亡</li>
+                    <li>案例：2014年云南鲁甸地震，民众提前10秒避险；2023年山东平原地震，7趟列车及时拦停</li>
+                </ul>
+                <div class="note">注意：震中20公里内存在预警盲区，有效预警范围随距离衰减</div>
+            </div>
+
+            <div class="question">Q2：如何第一时间接收到地震预警？</div>
+            <div class="answer">
+                <p>不同手机型号开启方式：</p>
+                <ul class="list">
+                    <li>华为/荣耀：设置→安全→应急预警通知→地震预警</li>
+                    <li>小米：手机管家→家人关怀→地震预警</li>
+                    <li>OPPO：设定→安全→SOS紧急联络→自然灾害警报→地震警报</li>
+                    <li>vivo：天气App→设置→地震预警→启用服务</li>
+                    <li>其他手机：应用商店搜索“地震预警”下载App</li>
+                </ul>
+            </div>
+
+            <div class="question">Q3：地震预警与地震预报有什么区别？</div>
+            <div class="answer">
+                <ul class="list">
+                    <li>地震预报是对尚未发生的地震作出预先推测和预告，目前仍是世界性难题</li>
+                    <li>地震预警是在地震发生后，快速向可能受灾的区域发出警报，利用的是地震波传播速度小于电波传播速度的原理</li>
+                    <li>简单来说，预报是预测未来，预警是快速响应</li>
+                </ul>
+            </div>
+
+            <div class="question">Q4：地震预警的原理是什么？</div>
+            <div class="answer">
+                <ul class="list">
+                    <li>地震发生时，会同时产生纵波（P波）和横波（S波），纵波传播速度快但破坏力小，横波传播速度慢但破坏力大</li>
+                    <li>地震预警系统通过离震中较近的监测仪器捕捉到纵波后，快速计算地震参数和影响范围，抢在横波到达前发出警报</li>
+                    <li>预警时间 = 横波到达时间 - 预警发布时间</li>
+                </ul>
+            </div>
+
+            <div class="question">Q5：地震预警的盲区是怎么回事？</div>
+            <div class="answer">
+                <ul class="list">
+                    <li>震中附近（通常20公里内）的区域，由于纵波和横波几乎同时到达，预警系统来不及发出警报，形成预警盲区</li>
+                    <li>在预警盲区，人们可能感觉不到预警和地震的时间差</li>
+                    <li>随着距离震中越远，预警时间越长</li>
+                </ul>
+                <div class="note">注意：预警盲区的存在并不影响预警系统在更大范围内的减灾作用</div>
+            </div>
+
+            <div class="question">Q6：如何判断地震预警信息的可靠性？</div>
+            <div class="answer">
+                <ul class="list">
+                    <li>优先相信政府官方渠道发布的预警信息，如应急管理部门、地震部门等</li>
+                    <li>通过正规手机厂商内置的预警功能或权威App获取信息</li>
+                    <li>对来源不明的信息要保持警惕，不要轻信和传播未经证实的消息</li>
+                    <li>注意预警信息中的震级、震中位置、预计到达时间等关键内容</li>
+                </ul>
+            </div>
+
+            <div class="question">Q7：在家里遇到地震应该如何避险？</div>
+            <div class="answer">
+                <ul class="list">
+                    <li>躲在桌子等坚固家具下，用坐垫、枕头等保护好头部</li>
+                    <li>无坚固家具时，可以躲在承重墙墙角处，身体紧贴墙根，头部尽量靠近墙面</li>
+                    <li>远离窗户、吊灯等可能掉落或破碎的物品</li>
+                    <li>地震停止后，尽快离开建筑物，到空旷地带避险</li>
+                </ul>
+                <div class="note">注意：不要跳楼！不要乘坐电梯！</div>
+            </div>
+
+            <div class="question">Q8：在学校遇到地震应该怎么办？</div>
+            <div class="answer">
+                <ul class="list">
+                    <li>在教室：迅速躲在课桌下，用书包护住头部；地震停止后，在老师指挥下有序撤离到操场等空旷地带</li>
+                    <li>在操场：原地不动，避开建筑物和悬挂物</li>
+                    <li>在楼梯间：避免拥挤踩踏，有序向楼下撤离；如果楼梯被堵塞，可返回教室等待救援</li>
+                </ul>
+                <div class="note">学校应定期组织地震应急演练，提高师生应急避险能力</div>
+            </div>
+
+            <div class="question">Q9：在公共场所遇到地震如何避险？</div>
+            <div class="answer">
+                <ul class="list">
+                    <li>在商场、超市：躲在立柱或墙角处，避开玻璃橱窗、货架等可能倒塌的物品</li>
+                    <li>在电影院、体育馆：躲在座椅下，用坐垫保护好头部；不要慌乱拥挤，听从工作人员指挥有序撤离</li>
+                    <li>在电梯里：立即按下所有楼层按钮，待电梯停下后迅速离开；如果电梯被困，不要惊慌，通过紧急呼叫装置求救</li>
+                </ul>
+            </div>
+
+            <div class="question">Q10：在户外遇到地震应该注意什么？</div>
+            <div class="answer">
+                <ul class="list">
+                    <li>远离建筑物、广告牌、电线杆等可能倒塌的物体</li>
+                    <li>避开山体滑坡、泥石流等危险区域</li>
+                    <li>在街道上：尽快跑到空旷地带，如广场、公园等</li>
+                    <li>在海边：警惕海啸的发生，地震停止后尽快向高处转移</li>
+                </ul>
+            </div>
+
+            <div class="question">Q11：地震时如何保护重要物品？</div>
+            <div class="answer">
+                <ul class="list">
+                    <li>提前将重要证件（身份证、户口本、房产证等）、现金、急救药品等放在固定的安全位置，便于紧急情况下快速拿取</li>
+                    <li>将贵重物品存放在防火、防水的保险柜或安全箱中</li>
+                    <li>备份重要数据，如照片、视频、文档等，存储在云端或移动硬盘中</li>
+                    <li>不要在地震时贪恋财物，优先保护生命安全</li>
+                </ul>
+            </div>
+
+            <div class="question">Q12：地震后如何进行自救互救？</div>
+            <div class="answer">
+                <ul class="list">
+                    <li>保持冷静，尽量保存体力，用湿毛巾捂住口鼻，避免吸入灰尘</li>
+                    <li>如果被埋压，尽量移动身体附近的杂物，扩大生存空间；用硬物敲击墙壁、管道等，发出求救信号</li>
+                    <li>看到被埋压人员，不要盲目施救，先确保环境安全；对于伤势较重者，不要随意搬动，等待专业救援人员</li>
+                    <li>听从救援人员指挥，配合救援行动</li>
+                </ul>
+            </div>
+
+            <div class="question">Q13：如何准备家庭地震应急包？</div>
+            <div class="answer">
+                <ul class="list">
+                    <li>饮用水：每人每天至少3升，储备3-5天的量</li>
+                    <li>食品：不易腐烂的食品，如罐头、饼干、能量棒等</li>
+                    <li>急救药品：创可贴、消毒药水、止痛药、绷带等</li>
+                    <li>手电筒：备足电池或可充电手电筒</li>
+                    <li>收音机：用于获取外界信息</li>
+                    <li>其他：哨子、多功能刀、打火机、保暖衣物、个人卫生用品等</li>
+                </ul>
+                <div class="note">注意：定期检查应急包内物品，及时更换过期食品和药品</div>
+            </div>
+
+            <div class="question">Q14：地震后需要注意哪些卫生防疫问题？</div>
+            <div class="answer">
+                <ul class="list">
+                    <li>不喝生水，只饮用经过消毒处理的水</li>
+                    <li>不吃腐败变质的食物，避免食物中毒</li>
+                    <li>做好垃圾和粪便的处理，防止蚊蝇滋生</li>
+                    <li>注意个人卫生，勤洗手，避免接触伤口</li>
+                    <li>出现发热、腹泻等症状及时就医</li>
+                </ul>
+            </div>
+
+            <div class="question">Q15：如何帮助地震灾区的人们？</div>
+            <div class="answer">
+                <ul class="list">
+                    <li>通过正规渠道捐款捐物，如政府部门、红十字会等官方组织</li>
+                    <li>避免捐赠闲置衣物等非急需物资，优先捐赠灾区急需的药品、食品、饮用水等</li>
+                    <li>如果有专业技能，如医疗、救援等，可以报名参加志愿者团队</li>
+                    <li>不传播未经证实的灾区信息，避免造成恐慌</li>
+                    <li>关注灾区重建工作，在合适的时候提供长期支持</li>
+                </ul>
+            </div>
+
+            <div class="question">Q16：地震会引发哪些次生灾害？</div>
+            <div class="answer">
+                <ul class="list">
+                    <li>火灾：地震可能导致煤气泄漏、电线短路等引发火灾</li>
+                    <li>海啸：海底地震可能引发海啸，威胁沿海地区</li>
+                    <li>山体滑坡和泥石流：地震可能导致山体松动，引发滑坡和泥石流</li>
+                    <li>水灾：地震可能破坏水库、堤坝等水利设施，引发水灾</li>
+                    <li>毒气泄漏：地震可能破坏化工厂、储气罐等设施，导致毒气泄漏</li>
+                </ul>
+            </div>
+
+            <div class="question">Q17：如何预防地震次生灾害？</div>
+            <div class="answer">
+                <ul class="list">
+                    <li>定期检查家中燃气、电气设备，确保安全</li>
+                    <li>了解居住地附近的危险源，如化工厂、水库等</li>
+                    <li>不在山体滑坡、泥石流等危险区域建房或居住</li>
+                    <li>地震后及时关闭燃气阀门、电源总开关</li>
+                    <li>关注天气预报和相关预警信息，及时采取防范措施</li>
+                </ul>
+            </div>
+
+            <div class="question">Q18：地震预警系统是如何工作的？</div>
+            <div class="answer">
+                <ul class="list">
+                    <li>监测网络：由分布在各地的地震监测台站组成，实时监测地震波</li>
+                    <li>数据传输：监测台站将数据实时传输到预警中心</li>
+                    <li>数据分析：预警中心通过计算机算法快速分析地震参数，如震级、震中位置等</li>
+                    <li>预警发布：根据分析结果，向可能受灾的区域发布预警信息</li>
+                    <li>信息接收：通过手机、电视、广播、专用终端等渠道将预警信息传达给公众</li>
+                </ul>
+            </div>
+
+            <div class="question">Q19：我国地震预警系统的发展情况如何？</div>
+            <div class="answer">
+                <ul class="list">
+                    <li>我国地震预警技术研发起步较晚，但发展迅速</li>
+                    <li>目前已建成覆盖部分重点地区的地震预警系统，如四川、云南等地</li>
+                    <li>2022年，中国地震预警网正式上线，为公众提供地震预警服务</li>
+                    <li>随着技术的不断进步，我国地震预警系统的覆盖范围和预警精度将不断提高</li>
+                </ul>
+            </div>
+
+            <div class="question">Q20：地震预警信息包括哪些内容？</div>
+            <div class="answer">
+                <ul class="list">
+                    <li>震级：表示地震的大小</li>
+                    <li>震中位置：地震发生的地点</li>
+                    <li>预警时间：预计地震波到达的剩余时间</li>
+                    <li>预计烈度：预测地震可能造成的破坏程度</li>
+                    <li>避险建议：根据不同场景给出的避险指导</li>
+                </ul>
+            </div>
+
+            <div class="question">Q21：如何根据地震预警信息采取正确的避险行动？</div>
+            <div class="answer">
+                <ul class="list">
+                    <li>根据预警时间长短采取不同措施：时间较短时，就近寻找安全位置躲避；时间较长时，有序撤离到空旷地带</li>
+                    <li>按照预警信息中的避险建议行动，如关闭燃气、电源等</li>
+                    <li>保持冷静，不要惊慌，避免拥挤踩踏</li>
+                    <li>如果在行驶的车辆中，尽快靠边停车，不要紧急刹车</li>
+                </ul>
+            </div>
+
+            <div class="question">Q22：地震预警系统对哪些行业特别重要？</div>
+            <div class="answer">
+                <ul class="list">
+                    <li>铁路：提前减速或停车，避免列车脱轨</li>
+                    <li>电力：自动切断高危区域电源，防止火灾和设备损坏</li>
+                    <li>化工：紧急关闭危险化学品生产和储存设施，防止泄漏</li>
+                    <li>电梯：自动停靠最近楼层并开门，避免乘客被困</li>
+                    <li>核电站：启动安全保护措施，确保核设施安全</li>
+                </ul>
+            </div>
+
+            <div class="question">Q23：地震预警与应急响应有什么关系？</div>
+            <div class="answer">
+                <ul class="list">
+                    <li>地震预警是应急响应的重要组成部分，为应急响应争取时间</li>
+                    <li>政府和相关部门根据预警信息启动相应的应急响应级别</li>
+                    <li>公众根据预警信息采取避险行动，配合政府的应急响应工作</li>
+                    <li>有效的应急响应可以最大限度地减少地震灾害造成的损失</li>
+                </ul>
+            </div>
+
+            <div class="question">Q24：地震预警系统存在哪些局限性？</div>
+            <div class="answer">
+                <ul class="list">
+                    <li>预警盲区：震中附近区域无法获得预警</li>
+                    <li>误报和漏报：受技术水平和监测条件限制，可能出现误报或漏报情况</li>
+                    <li>预警时间有限：一般只有几秒到几十秒，对于一些需要长时间准备的避险行动可能不够</li>
+                    <li>依赖通信网络：通信中断时，预警信息可能无法及时传达</li>
+                </ul>
+            </div>
+
+            <div class="question">Q25：如何提高公众的地震安全意识？</div>
+            <div class="answer">
+                <ul class="list">
+                    <li>加强地震科普宣传，通过学校教育、社区活动、媒体等多种渠道普及地震知识</li>
+                    <li>定期组织地震应急演练，提高公众应急避险能力</li>
+                    <li>推广家庭地震应急准备，如制定家庭应急预案、准备应急包等</li>
+                    <li>提高建筑抗震标准，确保建筑物在地震中的安全性</li>
+                    <li>鼓励公众参与地震安全志愿者活动</li>
+                </ul>
+            </div>
+
+            <div class="question">Q26：行车时遇到地震怎么办？</div>
+            <div class="answer">
+                <ul class="list">
+                    <li>立即减速停车，打开双闪，选择安全区域避险</li>
+                    <li>停车场避险：躲在两车之间的空隙，避免车内被困</li>
+                    <li>避开桥梁、隧道、高压线，遇海啸迅速远离海岸</li>
+                    <li>弃车时留钥匙在车上，方便应急车辆挪动</li>
+                </ul>
+                <div class="note">行车时避免穿高跟鞋，车内备平跟鞋应急</div>
+            </div>
+        </div>
+
+        <div class="children-section">
+            <h3 class="children-title">儿童版地震小知识</h3>
+            
+            <div class="question">Q：地震灾害是什么？</div>
+            <div class="answer">
+                地震就像地球“打喷嚏”，会让房子晃动、道路裂开，甚至引发火灾。就像推桌子时桌子会晃，地球晃动时威力更大，厉害的地震像几百颗炸弹爆炸呢！
+            </div>
+
+            <div class="question">Q：什么是余震？</div>
+            <div class="answer">
+                余震是地震后的“小尾巴”，就像跑完步后还会喘气。虽然比主震小，但可能让破房子更危险，比如掉碎片或塌方哦！
+            </div>
+
+            <div class="question">Q：地震时怎么保护自己？</div>
+            <div class="answer">
+                <ul class="list">
+                    <li>躲在桌子底下，用书包保护好脑袋</li>
+                    <li>远离窗户和吊灯，它们可能会掉下来</li>
+                    <li>如果在户外，跑到空旷的地方，远离高楼大厦</li>
+                    <li>不要慌张，听大人的指挥</li>
+                </ul>
+            </div>
+
+            <div class="question">Q：地震应急包里面有什么？</div>
+            <div class="answer">
+                应急包里有很多有用的东西，就像我们的“救命小百宝箱”：
+                <ul class="list">
+                    <li>水和食物：可以让我们不口渴、不饿肚子</li>
+                    <li>手电筒：黑暗中可以照亮路</li>
+                    <li>急救包：可以包扎伤口</li>
+                    <li>哨子：可以发出声音，让别人知道我们在哪里</li>
+                    <li>毛毯：可以保暖，不让我们冻着</li>
+                </ul>
+            </div>
+
+            <div class="question">Q：地震后要注意什么？</div>
+            <div class="answer">
+                <ul class="list">
+                    <li>不要靠近损坏的建筑物，它们可能会倒塌</li>
+                    <li>不喝生水，不吃不干净的食物</li>
+                    <li>听大人的话，不随便乱跑</li>
+                    <li>如果有人受伤，要及时告诉大人或救援人员</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>科学防震，从我做起</p>
+            <p>数据来源：中国地震台网中心</p>
+        </div>
+    </div>
+</body>
+</html>

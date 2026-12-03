@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自然灾害综述科普</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#10B981',
+                        danger: '#EF4444',
+                        warning: '#F59E0B',
+                        info: '#06B6D4',
+                        light: '#F3F4F6',
+                        dark: '#1F2937'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .disaster-card {
+                @apply bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl;
+            }
+            .disaster-icon {
+                @apply w-16 h-16 flex items-center justify-center rounded-full mb-4 text-white text-2xl;
+            }
+            .section-title {
+                @apply text-2xl font-bold text-primary border-l-4 border-primary pl-3 mb-6;
+            }
+            .question {
+                @apply font-medium text-primary mb-2 cursor-pointer flex items-center;
+            }
+            .answer {
+                @apply ml-6 mb-6 text-gray-700 hidden;
+            }
+            .answer.active {
+                @apply block;
+            }
+            .stat-card {
+                @apply bg-white rounded-lg shadow p-4 text-center transition-all duration-300 hover:shadow-lg;
+            }
+            .stat-value {
+                @apply text-3xl font-bold text-primary mb-1;
+            }
+            .stat-label {
+                @apply text-gray-600;
+            }
+            .scroll-indicator {
+                @apply fixed bottom-6 right-6 bg-primary/80 text-white rounded-full p-3 cursor-pointer opacity-0 transition-opacity duration-300 hover:bg-primary;
+            }
+            .scroll-indicator.show {
+                @apply opacity-100;
+            }
+#header {
+  background-color: #4A90E2;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+#header h1 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  color: white;
+  margin: 0;
+  text-align: center;
+  flex-grow: 1; /* 让标题占据剩余空间 */
+}
+
+#header span {
+  position: absolute;
+  left: 20px; /* 离左侧固定距离 */
+  color: white;
+  transition: color 0.3s;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+}
+
+#header span:hover {
+  color: #F5A623;
+}
+
+
+
+
+/* 小屏幕设备优化 */
+@media (max-width: 768px) {
+  #header {
+    padding: 12px 15px;
+  }
+  
+  #header span {
+    left: 15px; /* 小屏幕减小左侧距离 */
+  }
+}
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+  
+        <div id="header">
+            <span><a href="../learn.html">返回主菜单</a></span>
+            <h1 >自然灾害综述</h1>
+        </div>
+
+    <main class="container mx-auto px-4 py-12">
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-8">自然灾害概述</h2>
+            <div class="bg-white rounded-xl shadow-lg p-6 md:p-8">
+                <p class="text-lg mb-4">自然灾害是地球系统与人类活动相互作用下产生的极端事件，具有突发性、破坏性和不可预测性。随着气候变化和人类活动范围的扩大，全球自然灾害频发，对生命、财产和社会稳定构成严重威胁。</p>
+                <p class="text-lg">本文基于灾害类型分类，结合近年研究数据与案例，系统综述地震、洪水、森林火灾等九类自然灾害的成因、影响及应对策略。</p>
+            </div>
+        </section>
+
+        <section class="mb-16">
+            <h2 class="section-title">灾害数据统计</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="stat-card">
+                    <div class="stat-value">500万次</div>
+                    <div class="stat-label">全球每年发生地震次数</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">400万公顷</div>
+                    <div class="stat-label">全球年均森林火灾面积</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">6.2万人</div>
+                    <div class="stat-label">2022年欧洲热浪死亡人数</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">302人</div>
+                    <div class="stat-label">2021年河南暴雨遇难人数</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-16">
+            <h2 class="section-title">主要自然灾害类型</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="disaster-card" id="earthquake">
+                    <div class="disaster-icon bg-primary">
+                        <i class="fa fa-bolt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">地震</h3>
+                    <p class="text-gray-600 mb-4">地壳快速释放能量造成的震动现象</p>
+                    <button class="bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-lg transition-colors">
+                        了解更多
+                    </button>
+                </div>
+                
+                <div class="disaster-card" id="flood">
+                    <div class="disaster-icon bg-info">
+                        <i class="fa fa-tint"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">洪水</h3>
+                    <p class="text-gray-600 mb-4">包括山洪、泥石流、海洪等类型</p>
+                    <button class="bg-info hover:bg-info/90 text-white px-4 py-2 rounded-lg transition-colors">
+                        了解更多
+                    </button>
+                </div>
+                
+                <div class="disaster-card" id="fire">
+                    <div class="disaster-icon bg-danger">
+                        <i class="fa fa-fire"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">森林火灾</h3>
+                    <p class="text-gray-600 mb-4">70%由人为因素引发的灾害</p>
+                    <button class="bg-danger hover:bg-danger/90 text-white px-4 py-2 rounded-lg transition-colors">
+                        了解更多
+                    </button>
+                </div>
+                
+                <div class="disaster-card" id="freeze">
+                    <div class="disaster-icon bg-blue-400">
+                        <i class="fa fa-snowflake-o"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">冻灾与暴雪</h3>
+                    <p class="text-gray-600 mb-4">低温寒潮对农业和生活的影响</p>
+                    <button class="bg-blue-400 hover:bg-blue-500 text-white px-4 py-2 rounded-lg transition-colors">
+                        了解更多
+                    </button>
+                </div>
+                
+                <div class="disaster-card" id="heat">
+                    <div class="disaster-icon bg-warning">
+                        <i class="fa fa-sun-o"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">高温与干旱</h3>
+                    <p class="text-gray-600 mb-4">极端气温与水资源短缺问题</p>
+                    <button class="bg-warning hover:bg-warning/90 text-white px-4 py-2 rounded-lg transition-colors">
+                        了解更多
+                    </button>
+                </div>
+                
+              
+            </div>
+        </section>
+
+        <section id="earthquake-details" class="mb-16 hidden">
+            <h2 class="section-title">地震灾害详情</h2>
+            
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                <h3 class="text-xl font-bold mb-4">基本认知</h3>
+                <p class="mb-4">地震是地壳快速释放能量造成的震动现象，主要由板块运动或断层活动引发。全球每年发生约500万次地震，其中6级以上强震约100次（USGS, 2022）。地震波分为纵波（P波）和横波（S波），P波传播速度较快（6-8 km/s），可作为预警信号（Chen et al., 2021）。</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-primary mb-2">震前准备</h4>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li>建立家庭应急包，包含饮用水、手电筒、急救药品等</li>
+                            <li>对建筑结构进行加固，提高抗震能力</li>
+                            <li>日本通过《建筑基准法》强制要求抗震设计，使2011年东日本大地震中80%的现代建筑未倒塌（Tokyo University, 2016）</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-primary mb-2">震中逃生</h4>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li>采用“伏地、遮挡、手抓牢”姿势（Drop, Cover, Hold on），可减少50%的头部受伤风险（FEMA, 2020）</li>
+                            <li>远离窗户、镜子、悬挂物品及外墙</li>
+                            <li>身处高层建筑时，通过楼梯撤离，切勿使用电梯</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 p-4 rounded-lg mt-6">
+                    <h4 class="font-bold text-primary mb-2">震后救援</h4>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li>避免使用明火，防止引发火灾</li>
+                        <li>配合专业救援人员行动</li>
+                        <li>2019年新西兰凯库拉地震后，社区互助机制使90%的受困者在48小时内获救（New Zealand Civil Defence, 2020）</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-xl font-bold mb-4">地震分布与频率</h3>
+                    <div class="h-64 bg-gray-100 rounded-lg flex items-center justify-center">
+                        
+                        <img src="../images/eq.jpg"alt="全球地震分布图" class="w-full h-full object-cover rounded-lg">
+                    </div>
+                    <p class="mt-4 text-gray-600">全球地震带主要分布在环太平洋地震带、欧亚地震带和海岭地震带。其中环太平洋地震带是全球最活跃的地震带，集中了全球80%以上的浅源地震、90%的中源地震和几乎全部的深源地震。</p>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-xl font-bold mb-4">地震强度与影响</h3>
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-100">
+                                <th class="py-3 px-4 border-b">震级</th>
+                                <th class="py-3 px-4 border-b">影响描述</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-3 px-4 border-b">2.0以下</td>
+                                <td class="py-3 px-4 border-b">人感觉不到，只有仪器能记录到</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-3 px-4 border-b">2.0-4.0</td>
+                                <td class="py-3 px-4 border-b">人可能感觉到轻微震动，很少造成破坏</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-3 px-4 border-b">4.0-6.0</td>
+                                <td class="py-3 px-4 border-b">可能对房屋和其他结构造成轻微损坏</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-3 px-4 border-b">6.0-7.0</td>
+                                <td class="py-3 px-4 border-b">可造成较大破坏，特别是在人口密集地区</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-3 px-4 border-b">7.0-8.0</td>
+                                <td class="py-3 px-4 border-b">可造成严重破坏，波及范围广</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-3 px-4 border-b">8.0以上</td>
+                                <td class="py-3 px-4 border-b">可造成毁灭性破坏，影响范围极大</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="flood-details" class="mb-16 hidden">
+            <h2 class="section-title">洪水灾害详情</h2>
+            
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                <h3 class="text-xl font-bold mb-4">山洪与次生灾害</h3>
+                <p class="mb-4">山洪多由短时强降雨引发，流速可达10 m/s，冲击力达1吨/m²（UNDRR, 2021）。次生灾害中，泥石流致死率高达30%，2021年河南暴雨引发泥石流导致302人遇难（中国应急管理部, 2021）。</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-info mb-2">逃生路径规划</h4>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li>向垂直于泥石流方向的高地转移</li>
+                            <li>避免沿沟谷下行</li>
+                            <li>寻找坚固建筑物躲避</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-info mb-2">自救技术</h4>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li>利用树干、岩石固定身体，减少被冲走风险</li>
+                            <li>如被洪水包围，尽可能寻找高处等待救援</li>
+                            <li>远离电力设施，避免触电</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                <h3 class="text-xl font-bold mb-4">普通洪水与海洪</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-info mb-2">预警技术</h4>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li>荷兰采用Delta Works工程系统，结合实时水位监测，将海洪风险降低至0.01%/年（Deltares, 2023）</li>
+                            <li>卫星遥感技术可实时监测洪水范围和水位变化</li>
+                            <li>建立洪水预警系统，通过短信、广播等渠道及时发布预警信息</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-info mb-2">灾后重建</h4>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li>心理干预可降低创伤后应激障碍（PTSD）发生率</li>
+                            <li>2020年孟加拉国洪灾后，WHO支持的心理辅导使PTSD患者减少40%（WHO, 2021）</li>
+                            <li>对受灾地区进行卫生防疫，防止传染病爆发</li>
+                            <li>评估房屋和基础设施的安全性，进行修复和重建</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-xl font-bold mb-4">洪水防御措施</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-info mt-1 mr-2"></i>
+                            <span>修建防洪堤坝、水库等水利工程</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-info mt-1 mr-2"></i>
+                            <span>疏浚河道，提高河道行洪能力</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-info mt-1 mr-2"></i>
+                            <span>加强城市排水系统建设，减少内涝风险</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-info mt-1 mr-2"></i>
+                            <span>保护湿地和植被，增强自然蓄洪能力</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-info mt-1 mr-2"></i>
+                            <span>制定洪水应急预案，组织演练</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-xl font-bold mb-4">洪水灾害案例</h3>
+                    <div class="space-y-4">
+                        <div class="border-l-4 border-info pl-4 py-2">
+                            <h4 class="font-bold">2021年河南郑州特大暴雨</h4>
+                            <p class="text-gray-600">2021年7月17-23日，河南遭遇极端强降雨，郑州单日降雨量突破历史极值，造成严重洪涝灾害，导致302人遇难，直接经济损失达1200多亿元。</p>
+                        </div>
+                        <div class="border-l-4 border-info pl-4 py-2">
+                            <h4 class="font-bold">2011年泰国洪灾</h4>
+                            <p class="text-gray-600">2011年泰国遭遇50年一遇的严重洪灾，全国76个府中65个府受灾，超过1300万人受影响，造成约460亿美元经济损失。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="fire-details" class="mb-16 hidden">
+            <h2 class="section-title">森林火灾灾害详情</h2>
+            
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                <h3 class="text-xl font-bold mb-4">成因与防控</h3>
+                <p class="mb-4">全球年均森林火灾面积达400万公顷，其中70%由人为因素引发（FAO, 2022）。澳大利亚2019-2020年山火释放9亿吨CO₂，相当于该国年排放量的1.5倍（CSIRO, 2021）。</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-danger mb-2">逃生策略</h4>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li>逆风逃生可避开火头</li>
+                            <li>湿毛巾捂住口鼻可减少吸入有毒气体</li>
+                            <li>寻找河流、湖泊等天然隔离带</li>
+                            <li>如果无法逃离，寻找已经燃烧过的区域躲避</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-danger mb-2">技术应用</h4>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li>美国加州利用AI预测火势蔓延路径，准确率达85%（NASA, 2023）</li>
+                            <li>卫星遥感技术实时监测火点位置和火势</li>
+                            <li>无人机用于火情侦查和投放灭火物资</li>
+                            <li>智能传感器网络实时监测森林火险等级</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-xl font-bold mb-4">森林火灾危害</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fa fa-exclamation-circle text-danger mt-1 mr-2"></i>
+                            <span>破坏生态环境，导致生物多样性减少</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-exclamation-circle text-danger mt-1 mr-2"></i>
+                            <span>释放大量二氧化碳，加剧全球气候变暖</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-exclamation-circle text-danger mt-1 mr-2"></i>
+                            <span>烧毁森林资源，造成巨大经济损失</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-exclamation-circle text-danger mt-1 mr-2"></i>
+                            <span>产生大量烟雾，污染空气，危害人体健康</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-exclamation-circle text-danger mt-1 mr-2"></i>
+                            <span>引发水土流失，导致土壤退化</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-xl font-bold mb-4">预防措施</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fa fa-shield text-danger mt-1 mr-2"></i>
+                            <span>加强森林防火宣传教育，提高公众防火意识</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-shield text-danger mt-1 mr-2"></i>
+                            <span>建立森林防火监测系统，及时发现火情</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-shield text-danger mt-1 mr-2"></i>
+                            <span>开辟防火隔离带，阻止火势蔓延</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-shield text-danger mt-1 mr-2"></i>
+                            <span>严格管控林区火源，禁止在林区吸烟、野炊等</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-shield text-danger mt-1 mr-2"></i>
+                            <span>加强林区巡逻，及时发现和消除火灾隐患</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="freeze-details" class="mb-16 hidden">
+            <h2 class="section-title">冻灾与暴雪灾害详情</h2>
+            
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                <h3 class="text-xl font-bold mb-4">农业冻害</h3>
+                <p class="mb-4">低温寒潮导致作物细胞脱水死亡。2021年美国得州冻灾造成农业损失超50亿美元（NOAA, 2022）。</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-blue-400 mb-2">预防措施</h4>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li>覆盖地膜可提升地表温度2-3℃，中国东北地区采用此法使玉米减产率下降30%（中国农业科学院, 2020）</li>
+                            <li>合理调整作物种植时间，避开极端低温时段</li>
+                            <li>选择耐寒性强的作物品种</li>
+                            <li>对农作物进行灌溉，利用水的热容量大的特点保持地温</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-blue-400 mb-2">灾后补救</h4>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li>及时清除积雪，减轻对农作物的压力</li>
+                            <li>对受冻害的农作物进行适当修剪，促进新梢生长</li>
+                            <li>加强田间管理，合理施肥，增强作物抗寒能力</li>
+                            <li>对受冻害严重的农作物及时补种</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                <h3 class="text-xl font-bold mb-4">暴雪应对</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-blue-400 mb-2">物资储备</h4>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li>储备足够的食物、饮用水和燃料</li>
+                            <li>准备保暖衣物、毛毯、手电筒等应急物资</li>
+                            <li>日本北海道要求每户储备7天食物与燃料，暴雪封路时自救存活率提升至95%（Japan Meteorological Agency, 2021）</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-blue-400 mb-2">交通管理</h4>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li>在暴雪来临前，及时封闭易受影响的道路</li>
+                            <li>加强公共交通的调度和保障</li>
+                            <li>利用现代科技手段，如无人机、雪地摩托等进行紧急救援和物资配送</li>
+                            <li>在道路上撒布融雪剂，加快积雪融化</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-xl font-bold mb-4">暴雪防护措施</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fa fa-snowflake-o text-blue-400 mt-1 mr-2"></i>
+                            <span>关注天气预报，提前做好防范准备</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-snowflake-o text-blue-400 mt-1 mr-2"></i>
+                            <span>减少外出活动，特别是老年人和儿童</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-snowflake-o text-blue-400 mt-1 mr-2"></i>
+                            <span>外出时穿戴保暖衣物、防滑鞋，防止滑倒受伤</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-snowflake-o text-blue-400 mt-1 mr-2"></i>
+                            <span>检查和维护供暖设备，确保正常运行</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-snowflake-o text-blue-400 mt-1 mr-2"></i>
+                            <span>注意用火用电安全，防止一氧化碳中毒</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-xl font-bold mb-4">冻灾与暴雪案例</h3>
+                    <div class="space-y-4">
+                        <div class="border-l-4 border-blue-400 pl-4 py-2">
+                            <h4 class="font-bold">2021年美国得州暴风雪</h4>
+                            <p class="text-gray-600">2021年2月，美国得克萨斯州遭遇罕见暴风雪袭击，导致全州大面积停电停水，至少111人死亡，经济损失超过1950亿美元。</p>
+                        </div>
+                        <div class="border-l-4 border-blue-400 pl-4 py-2">
+                            <h4 class="font-bold">2008年中国南方雪灾</h4>
+                            <p class="text-gray-600">2008年1月，中国南方地区遭遇罕见低温雨雪冰冻灾害，影响范围涉及20个省（区、市），造成129人死亡，直接经济损失达1516.5亿元。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="heat-details" class="mb-16 hidden">
+            <h2 class="section-title">高温与干旱灾害详情</h2>
+            
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                <h3 class="text-xl font-bold mb-4">高温热浪</h3>
+                <p class="mb-4">2022年欧洲热浪导致6.2万人死亡（Lancet, 2023）。</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-warning mb-2">降温措施</h4>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li>绿色屋顶可使建筑表面温度降低5-8℃（IPCC, 2021）</li>
+                            <li>安装遮阳棚、窗帘等遮阳设施</li>
+                            <li>使用空调、风扇等降温设备</li>
+                            <li>增加城市绿化，建设城市公园和绿地</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-warning mb-2">公众教育</h4>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li>提高公众对高温热浪的认识</li>
+                            <li>倡导合理安排户外活动时间，避免在高温时段进行剧烈运动</li>
+                            <li>提醒公众及时补充水分，饮用淡盐水或运动饮料</li>
+                            <li>关注老弱病残等弱势群体，确保他们在高温天气中的安全</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                <h3 class="text-xl font-bold mb-4">干旱管理</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-warning mb-2">水资源调配</h4>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li>以色列通过滴灌技术将农业用水效率提升至95%，干旱年份仍保障粮食自给（World Bank, 2022）</li>
+                            <li>建设跨流域调水工程，调配水资源</li>
+                            <li>加强水资源统一管理，实行总量控制和定额管理</li>
+                            <li>推广节水器具，提高水资源利用效率</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-warning mb-2">雨水收集</h4>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li>新加坡政府推广屋顶雨水收集系统，收集的雨水用于非饮用水需求</li>
+                            <li>建设雨水蓄水池，收集和储存雨水</li>
+                            <li>在城市规划中，设计雨水花园、渗透路面等，增加雨水渗透</li>
+                            <li>将收集的雨水用于灌溉、洗车、冲厕等非饮用水用途</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-xl font-bold mb-4">高温防护措施</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fa fa-sun-o text-warning mt-1 mr-2"></i>
+                            <span>尽量避免在上午10点至下午4点之间外出</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-sun-o text-warning mt-1 mr-2"></i>
+                            <span>外出时穿戴遮阳帽、太阳镜和轻薄透气的衣物</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-sun-o text-warning mt-1 mr-2"></i>
+                            <span>随身携带防暑药品，如藿香正气水、清凉油等</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-sun-o text-warning mt-1 mr-2"></i>
+                            <span>保持室内通风良好，使用空调或风扇降温</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-sun-o text-warning mt-1 mr-2"></i>
+                            <span>多饮用清凉饮料，如绿豆汤、菊花茶等</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-xl font-bold mb-4">干旱应对策略</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fa fa-tint text-warning mt-1 mr-2"></i>
+                            <span>发展节水农业，推广耐旱作物品种</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-tint text-warning mt-1 mr-2"></i>
+                            <span>加强水资源管理，实行阶梯水价</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-tint text-warning mt-1 mr-2"></i>
+                            <span>开展人工增雨作业，增加降水量</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-tint text-warning mt-1 mr-2"></i>
+                            <span>加强干旱监测和预警，及时发布干旱信息</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-tint text-warning mt-1 mr-2"></i>
+                            <span>提高公众节水意识，倡导节约用水</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="summary" class="mb-16">
+            <h2 class="section-title">总结与展望</h2>
+            
+            <div class="bg-white rounded-xl shadow-lg p-6 md:p-8">
+                <p class="text-lg mb-4">为了有效地防治自然灾害，要将先进的科学技术与社区的韧性结合起来。在未来的防治研究中，有几个关键方向值得我们关注。</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+                    <div class="bg-primary/5 rounded-lg p-5 border-l-4 border-primary">
+                        <h3 class="text-xl font-bold text-primary mb-3">智能预警系统</h3>
+                        <p class="text-gray-700">通过整合物联网技术和人工智能，在灾害发生前的几分钟内发出预警，从而大大减少可能造成的损失。</p>
+                    </div>
+                    
+                    <div class="bg-secondary/5 rounded-lg p-5 border-l-4 border-secondary">
+                        <h3 class="text-xl font-bold text-secondary mb-3">生态减灾策略</h3>
+                        <p class="text-gray-700">通过恢复和保护湿地、红树林等自然屏障，有效地降低洪水等自然灾害的风险。</p>
+                    </div>
+                    
+                    <div class="bg-info/5 rounded-lg p-5 border-l-4 border-info">
+                        <h3 class="text-xl font-bold text-info mb-3">全球协作机制</h3>
+                        <p class="text-gray-700">通过建立跨国界的数据共享平台，各国可以加强联合应对自然灾害的能力，共同提升全球的灾害防治水平。</p>
+                    </div>
+                </div>
+                
+                <div class="mt-8 p-5 bg-gray-50 rounded-lg">
+                    <h3 class="text-xl font-bold mb-4">个人防灾准备清单</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <ul class="space-y-2">
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                <span>准备应急包（饮用水、食品、急救药品、手电筒等）</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                <span>了解所在地区的灾害风险和应急避难场所</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                <span>制定家庭应急预案，包括联系方式和集合地点</span>
+                            </li>
+                        </ul>
+                        <ul class="space-y-2">
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                <span>定期检查和维护家中的电气、燃气设施</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                <span>学习基本的急救知识和防灾技能</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                <span>关注天气预报和灾害预警信息</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-16">
+            <h2 class="section-title">灾害知识问答</h2>
+            
+            <div class="bg-white rounded-xl shadow-lg p-6 md:p-8">
+                <div class="space-y-6">
+                    <div class="question-group">
+                        <div class="question flex justify-between items-center">
+                            <span><i class="fa fa-question-circle mr-2"></i>Q1：遇到地震时在室内如何避险？</span>
+                            <i class="fa fa-chevron-down text-primary transition-transform duration-300"></i>
+                        </div>
+                        <div class="answer">
+                            <p>在室内遇到地震时，应迅速躲在桌子等坚固家具下方，用坐垫、枕头等柔软物品保护好头部。如果没有坚固家具可躲，可以躲在承重墙的墙角处，墙角的结构稳定性较好。同时，要远离窗户、吊灯等可能掉落的物品，以及电器、燃气等危险设备。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="question-group">
+                        <div class="question flex justify-between items-center">
+                            <span><i class="fa fa-question-circle mr-2"></i>Q2：洪水来临时如何逃生？</span>
+                            <i class="fa fa-chevron-down text-primary transition-transform duration-300"></i>
+                        </div>
+                        <div class="answer">
+                            <p>洪水来临时，应尽快向高处转移，如山坡、高楼等。如果来不及转移，应选择坚固的建筑物躲避，如混凝土结构的楼房。避免靠近河流、湖泊等低洼地带，不要轻易涉水过河。如果被洪水包围，应及时拨打求救电话，并尽量发出求救信号，如挥动鲜艳的衣物、手电筒等。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="question-group">
+                        <div class="question flex justify-between items-center">
+                            <span><i class="fa fa-question-circle mr-2"></i>Q3：森林火灾逃生时应注意什么？</span>
+                            <i class="fa fa-chevron-down text-primary transition-transform duration-300"></i>
+                        </div>
+                        <div class="answer">
+                            <p>逃生时要注意以下几点：</p>
+                            <ul class="list-disc pl-5 mt-2 space-y-1">
+                                <li>要判断风向，逆风逃生，因为火是顺风蔓延的，逆风方向相对安全。</li>
+                                <li>用湿毛巾捂住口鼻，防止吸入浓烟和有毒气体。</li>
+                                <li>选择植被稀疏、地势平坦的区域逃生，避开密集的灌木和草丛。</li>
+                                <li>如果无法逃离火场，应选择已经燃烧过的区域躲避，因为这些区域的可燃物已经被烧尽，火势相对较弱。</li>
+                                <li>逃生过程中要保持冷静，不要盲目奔跑，以免消耗过多体力。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="question-group">
+                        <div class="question flex justify-between items-center">
+                            <span><i class="fa fa-question-circle mr-2"></i>Q4：高温天气如何防暑降温？</span>
+                            <i class="fa fa-chevron-down text-primary transition-transform duration-300"></i>
+                        </div>
+                        <div class="answer">
+                            <p>高温天气防暑降温的方法有：</p>
+                            <ul class="list-disc pl-5 mt-2 space-y-1">
+                                <li>尽量避免在上午10点至下午4点之间外出，这段时间阳光最强烈，气温最高。</li>
+                                <li>外出时要做好防晒措施，如戴遮阳帽、太阳镜，涂抹防晒霜等。</li>
+                                <li>穿着轻薄、透气的衣物，有利于汗液的蒸发和散热。</li>
+                                <li>多喝温开水、淡盐水或绿豆汤等防暑饮品，补充水分和电解质。</li>
+                                <li>保持室内通风良好，可以使用空调或风扇降低室内温度。</li>
+                                <li>多吃新鲜的蔬菜和水果，如西瓜、黄瓜、西红柿等，这些食物含有丰富的水分和维生素，有助于防暑降温。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="question-group">
+                        <div class="question flex justify-between items-center">
+                            <span><i class="fa fa-question-circle mr-2"></i>Q5：暴雪天气出行应注意什么？</span>
+                            <i class="fa fa-chevron-down text-primary transition-transform duration-300"></i>
+                        </div>
+                        <div class="answer">
+                            <p>暴雪天气出行时应注意以下几点：</p>
+                            <ul class="list-disc pl-5 mt-2 space-y-1">
+                                <li>尽量减少外出活动，如果必须外出，应选择公共交通工具，避免自驾。</li>
+                                <li>穿着保暖、防滑的鞋子和衣物，防止滑倒和冻伤。</li>
+                                <li>注意交通安全，遵守交通规则，减速慢行，保持车距。</li>
+                                <li>远离广告牌、临时搭建物等可能被积雪压垮的物体。</li>
+                                <li>随身携带必要的应急物品，如手电筒、食物、饮用水等。</li>
+                                <li>如果在户外遇到暴雪，应尽快寻找 shelter 躲避，如商店、咖啡馆等室内场所。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="question-group">
+                        <div class="question flex justify-between items-center">
+                            <span><i class="fa fa-question-circle mr-2"></i>Q6：地震时如何自救？(全)</span>
+                            <i class="fa fa-chevron-down text-primary transition-transform duration-300"></i>
+                        </div>
+                        <div class="answer">
+                            <p>地震发生时应注意以下几点：</p>
+                            <ul class="list-disc pl-5 mt-2 space-y-1">
+                                <a>1.大地震时不要急</a>
+                                <li>破坏性地震从人感觉振动到建筑物被破坏平均只有12秒钟，在短的时间内千万不要惊慌，应根据所处环境迅速做出保障安全的抉择。</li>
+                                <li>住的是平房，那么你可以迅速跑到门外。</li>
+                                <li>住的是楼房，千万不要跳楼，应立即切断电闸，关掉煤气，暂避到洗手间等跨度小的地方，或是桌子，床铺等下面，震后迅速撤离，以防强余震。</li>
+                                <a>2.人多先找藏身处</a>
+                                <li>学校、商店、影剧院等人群聚集的场所如遇到地震，最忌慌乱。</li>
+                                <li>应立即躲在课桌，椅子或坚固物品下面，待地震过后再有序地撤离。</li>
+                                <li>教师等现场工作人员必须冷静地指挥人们就地避震，绝不可带头乱跑。</li>
+                                <a>3.远离危险区</a>
+                                <li>在街道上遇到地震，应用手护住头部，迅速远离楼房，到街心一带。</li>
+                                <li>在郊外遇到地震，要注意远离山崖，陡坡，河岸及高压线等。</li>
+                                <li>正在行驶的汽车和火车要立即停车。</li>
+                                <a>4.被埋要保存体力</a>
+                                <li>震后不幸被废墟埋压，要尽量保持冷静，设法自救。</li>
+                                <li>无法脱险时，要保存体力，尽力寻找水和食物，创造生存条件，耐心等待救援人员。</li>
+                            </ul>
+                        </div>
+                    </div>
+
+
+                    <div class="question-group">
+                        <div class="question flex justify-between items-center">
+                            <span><i class="fa fa-question-circle mr-2"></i>Q7：山洪暴发如何自救？(全)</span>
+                            <i class="fa fa-chevron-down text-primary transition-transform duration-300"></i>
+                        </div>
+                        <div class="answer">
+                            <p>山洪爆发时应注意以下几点：</p>
+                            <ul class="list-disc pl-5 mt-2 space-y-1">
+                                <p>1.基础应对原则</p>
+                                <li>山洪暴发时保持冷静，迅速判断环境，不要沿行洪道奔跑，向两侧躲避或尽快转移至高处。</li>
+                                <li>警惕山体滑坡、滚石、泥石流等危险；若无法及时撤离，选择安全处避洪，切勿涉水过河；被困山中时，及时联系当地政府防汛部门求救。</li>
+                                <p>2.危险区域防范</p>
+                                <li>下雨时或雨后，迅速离开山谷、河谷、洼地等易发生水灾的区域。</li>
+                                <p>3.洪水威胁应对</p>
+                                <li>时间充足时，按预定路线有组织地转移至山坡、高地。</li>
+                                <li>已被洪水包围，利用船只、木排等进行水上转移。</li>
+                                <p>4.山区特殊情况处理：</p>
+                                <li>山区连降大雨时，避免渡河，防范山体滑坡、滚石、泥石流带来的伤害。</li>
+                                <p>5.电力设施避险：</p>
+                                <li>发现倾倒的高压线铁塔、低垂或断折的电线，务必远离，防止触电。</li>
+                                <p>6.不同建筑受困处理</p>
+                                <li>被困于高岗台地或砖混住宅楼，及时关闭电源和煤气，有序等待救援或待山洪消退。</li>
+                                <li>被困低洼处岸边、干坎或木结构住房且情况危急时，有通信条件的及时报告受困情况求救；无通信条件的，通过制造烟火、挥动鲜艳衣物、集体呼救等方式发出信号，同时寻找木床板、房门等漂浮物自救。</li>
+                                <p>7.紧急避险措施：</p>
+                                <li>洪水来得迅猛来不及转移时，立即爬上屋顶、高楼、大树、高墙暂时避险，等待救援，切勿独自游水转移。</li>
+                                <p>8.房屋安全处理：</p>
+                                <li>若房屋出现裂隙且不断增大，需在倒塌前及时撤离。</li>
+                            </ul>
+                        </div>
+                    </div>
+
+
+                    <div class="question-group">
+                        <div class="question flex justify-between items-center">
+                            <span><i class="fa fa-question-circle mr-2"></i>Q8：森林火灾暴发如何自救？(全)</span>
+                            <i class="fa fa-chevron-down text-primary transition-transform duration-300"></i>
+                        </div>
+                        <div class="answer">
+                            <p>森林火灾爆发时应注意以下几点：</p>
+                            <ul class="list-disc pl-5 mt-2 space-y-1">
+                                
+<li>森林火灾是指火情在林地内蔓延和扩展，失去人为控制，对森林、森林生态系统和人类造成危害和损失的林火灾害。</li>
+<li>发现森林火灾，应及时拨打报警电话，报告起火方位、面积及燃烧的植被种类。</li>
+<li>身处火场时，要判明火势大小、风向，用湿衣服包住头，逆风逃生。</li>
+<li>如果被大火包围，要迅速向植被稀少、地形平坦开阔地段转移；若被包围在半山腰，要往山下跑。</li>
+<li>当无法脱险时，选择植被少的地方卧倒，扒开浮土直到见着湿土，把脸贴近坑底，用衣服包住头，双手放在身体下面避开火头。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+
+                    <div class="question-group">
+                        <div class="question flex justify-between items-center">
+                            <span><i class="fa fa-question-circle mr-2"></i>Q9：泥石流发生时如何逃生自救？(全)</span>
+                            <i class="fa fa-chevron-down text-primary transition-transform duration-300"></i>
+                        </div>
+                        <div class="answer">
+                            <p>泥石流时应注意以下几点：</p>
+                            <ul class="list-disc pl-5 mt-2 space-y-1">
+<p>1.泥石流发生时的逃生方向</p>
+<li>泥石流发生时，立即向与泥石流成垂直方向的两边山坡上方攀爬，越高越快，严禁往泥石流下游方向逃跑。</li>
+<p>2.遇泥石流的脱险要点</p>
+<li>沿山谷徒步时遭遇大雨，迅速转移至安全高地，避免在谷底滞留。</li>
+<li>留意周围环境，若听到远处山谷传来类似打雷的声响，需高度警惕，这可能是泥石流即将到来的征兆。</li>
+<li>选择平整高地作为营地，避开有滚石和大量堆积物的山坡下方，不在山谷和河沟底部扎营。</li>
+<p>3.房屋内的紧急撤离</p>
+<li>务必设法从房屋逃出，前往开阔地带，最大限度防止被埋压。</li>
+                            </ul>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">自然灾害综述</h3>
+                    <p class="text-gray-300">整合权威数据与案例，提供全面的自然灾害知识与应对策略。</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">快速链接</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#earthquake" class="text-gray-300 hover:text-white transition-colors">地震</a></li>
+                        <li><a href="#flood" class="text-gray-300 hover:text-white transition-colors">洪水</a></li>
+                        <li><a href="#fire" class="text-gray-300 hover:text-white transition-colors">森林火灾</a></li>
+                        <li><a href="#freeze" class="text-gray-300 hover:text-white transition-colors">冻灾与暴雪</a></li>
+                        <li><a href="#heat" class="text-gray-300 hover:text-white transition-colors">高温与干旱</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">应急电话</h3>
+                    <ul class="space-y-2">
+                        <li><span class="text-gray-300">火警：</span>119</li>
+                        <li><span class="text-gray-300">医疗急救：</span>120</li>
+                        <li><span class="text-gray-300">交通事故：</span>122</li>
+                        <li><span class="text-gray-300">森林火警：</span>12119</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>数据来源：国家林业和草原局、应急管理部、世界气象组织等</p>
+                <p class="mt-2">© 2025 自然灾害综述科普网站 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="scrollToTop" class="scroll-indicator">
+        <i class="fa fa-arrow-up"></i>
+    </div>
+
+    <script>
+        // 灾害详情切换
+        const disasterCards = document.querySelectorAll('.disaster-card button');
+        const detailsSections = document.querySelectorAll('[id$="-details"]');
+        const summarySection = document.getElementById('summary');
+        
+        disasterCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const disasterType = card.parentElement.id;
+                const detailSection = document.getElementById(`${disasterType}-details`);
+                
+                // 隐藏所有详情部分
+                detailsSections.forEach(section => {
+                    section.classList.add('hidden');
+                });
+                
+                // 显示选中的详情部分
+                if (detailSection) {
+                    detailSection.classList.remove('hidden');
+                    window.scrollTo({
+                        top: detailSection.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // 问答部分展开/收起
+        const questions = document.querySelectorAll('.question');
+        
+        questions.forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const icon = question.querySelector('i.fa-chevron-down');
+                
+                answer.classList.toggle('active');
+                if (answer.classList.contains('active')) {
+                    icon.style.transform = 'rotate(180deg)';
+                } else {
+                    icon.style.transform = 'rotate(0)';
+                }
+            });
+        });
+        
+        // 滚动到顶部按钮
+        const scrollToTopBtn = document.getElementById('scrollToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollToTopBtn.classList.add('show');
+            } else {
+                scrollToTopBtn.classList.remove('show');
+            }
+        });
+        
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>
+    

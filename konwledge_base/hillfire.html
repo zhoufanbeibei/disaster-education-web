@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>森林火灾科普小课堂</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑", sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+         a {
+            color: #4A90E2;
+            text-decoration: none;
+        }
+        a:hover {
+            color: #F5A623;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(74, 144, 226, 0.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-size: 36px;
+            color: #4A90E2;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 18px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            color: #4A90E2;
+            border-left: 4px solid #4A90E2;
+            padding-left: 15px;
+            margin-bottom: 20px;
+        }
+
+        .question {
+            font-weight: 500;
+            color: #4A90E2;
+            margin-bottom: 10px;
+        }
+
+        .answer {
+            margin-left: 20px;
+            line-height: 1.8;
+        }
+
+        .list {
+            margin-left: 40px;
+            list-style: none;
+        }
+
+        .list li::before {
+            content: "▶";
+            color: #4A90E2;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+
+        .note {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-left: 3px solid #4A90E2;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .children-section {
+            border-top: 1px dashed #ddd;
+            padding-top: 30px;
+        }
+
+        .children-title {
+            color: #4A90E2;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            color: #666;
+        }
+
+        .warning {
+            background-color: #fff5eb;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+           <div id="back"><a href="../learn.html">返回主菜单</a></div>
+        <div class="header">
+            <div class="logo">森林火灾科普小课堂</div>
+            <div class="subtitle">守护绿色家园，从防火开始</div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">森林防火知识问答</h2>
+            
+            <div class="question">Q1：如何避免森林火灾发生？</div>
+            <div class="answer">
+                <p><strong>牢记森林防火“十不”</strong></p>
+                <ul class="list">
+                    <li>不带火种进山</li>
+                    <li>不在林区吸烟</li>
+                    <li>不在山上野炊</li>
+                    <li>不在林区内烧纸、上香</li>
+                    <li>不在林内燃放烟花爆竹</li>
+                    <li>不在林内放火驱赶动物</li>
+                    <li>不烧荒</li>
+                    <li>特殊人群和未成年人不玩火</li>
+                    <li>不在林内打火把照明</li>
+                    <li>不在林内生火取暖</li>
+                </ul>
+            </div>
+
+            <div class="question">Q2：遭遇森林火灾，我该怎么办？</div>
+            <div class="answer">
+                <ul class="list">
+                    <li>火势较小时，用水浇、土埋、树枝扑打等方法扑灭；火势大时立即转移避险并拨打森林火警电话 <strong>12119</strong>。</li>
+                    <li>转移时判断风向，<strong>逆风逃生</strong>；风停时警惕风向变化。</li>
+                    <li>远离密集灌木、草丛，选择空旷安全地带，清除周围可燃物。</li>
+                    <li>用浸湿衣物遮掩口鼻，防止浓烟和一氧化碳伤害。</li>
+                    <li>被大火包围在半山腰时，<strong>向山下跑</strong>，勿往山上跑。</li>
+                    <li>无路可逃时，选火势较弱处，用衣物护头穿越火线。</li>
+                </ul>
+                <div class="warning">
+                    <p><strong>警示</strong>：引发森林火灾需承担法律责任，情节严重者将面临法律制裁！</p>
+                </div>
+            </div>
+
+            <div class="question">Q3：什么是森林火灾？</div>
+            <div class="answer">
+                森林火灾是失去控制的火，会烧毁大树、小草，甚至威胁到动物和人类的安全。就像大火球在森林里乱跑一样危险！
+            </div>
+
+            <div class="question">Q4：森林火灾有几种类型？</div>
+            <div class="answer">
+                有三种！地表火（烧地面草和枯枝）、树冠火（烧到树顶）、地下火（烧地下的腐殖质）。就像地上的蚂蚁、树上的鸟窝和地下的小虫都被烧到一样！
+            </div>
+
+            <div class="question">Q5：为什么森林火灾很可怕？</div>
+            <div class="answer">
+                它会烧毁森林，让小动物没家住，还会产生很多烟，让空气变得脏脏的。就像魔法把美丽的森林变成黑黑的废墟！
+            </div>
+
+            <div class="question">Q6：森林火灾是怎么发生的？</div>
+            <div class="answer">
+                需要三个条件：可燃物（树枝、枯叶）、火源（打火机、雷电）和氧气。就像生火需要火柴、木头和风一样！
+            </div>
+
+            <div class="question">Q7：哪些行为容易引发火灾？</div>
+            <div class="answer">
+                在山上抽烟、放鞭炮、玩火柴，或者烧垃圾、烧荒草。就像小朋友玩打火机不小心点着了树叶！
+            </div>
+
+            <div class="question">Q8：为什么大人总说“星星之火可以燎原”？</div>
+            <div class="answer">
+                因为一点点小火苗，如果不及时扑灭，就会像滚雪球一样越烧越大，最后变成大火。
+            </div>
+
+            <div class="question">Q9：什么是森林防火期？</div>
+            <div class="answer">
+                就是容易发生火灾的季节，比如干燥的秋天和冬天，这时候要特别小心用火。
+            </div>
+
+            <div class="question">Q10：进山时要注意什么？</div>
+            <div class="answer">
+                不能带火柴、打火机，不能在山上野炊，还要告诉大人不能乱扔烟头。就像去游泳要带救生圈，进山要穿防滑鞋一样！
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">森林火灾逃生指南</h2>
+            
+            <div class="question">Q11：如果发现火情怎么办？</div>
+            <div class="answer">
+                要马上告诉大人或打 <strong>12119</strong> 报警，说清楚火灾地点和火势大小。就像看到小伙伴掉进河里要大声呼救一样！
+            </div>
+
+            <div class="question">Q12：遇到森林火灾要往哪里跑？</div>
+            <div class="answer">
+                要逆着风跑，找到河流、湖泊或已经烧过的安全地带，千万不要往山上或火的方向跑。
+            </div>
+
+            <div class="question">Q13：为什么不能躲在大树或石头下？</div>
+            <div class="answer">
+                大火会烧断大树，石头会被烧得滚烫，躲在下面会被砸伤或烫伤。
+            </div>
+
+            <div class="question">Q14：消防员叔叔怎么灭火？</div>
+            <div class="answer">
+                他们会用飞机洒水、挖防火隔离带，或者直接扑打小火苗。就像用大水管浇灭花园里的火星！
+            </div>
+
+            <div class="question">Q15：为什么不能在野外玩火？</div>
+            <div class="answer">
+                一点火星就可能引发大火，烧光整个森林，就像玩放大镜聚光会点燃纸一样危险。
+            </div>
+
+            <div class="question">Q16：如果衣服着火了怎么办？</div>
+            <div class="answer">
+                要马上停下来，躺倒在地上打滚，或者用厚衣服拍打灭火，千万不能跑。
+            </div>
+
+            <div class="question">Q17：为什么不能在林区放风筝？</div>
+            <div class="answer">
+                风筝线可能缠住树木，或者线头摩擦生火，引发火灾。
+            </div>
+        </div>
+
+        <div class="children-section">
+            <h3 class="children-title">儿童版森林防火小知识</h3>
+            
+            <div class="question">Q：火险等级分几级？</div>
+            <div class="answer">
+                分五级！一级最安全，五级是最高危险，要严禁一切用火。就像交通信号灯的红绿灯一样！
+            </div>
+
+            <div class="question">Q：红色预警信号代表什么？</div>
+            <div class="answer">
+                代表极度危险，这时候林区严禁用火，就像暴雨天不能出去玩一样。
+            </div>
+
+            <div class="question">Q：森林对人类有什么好处？</div>
+            <div class="answer">
+                森林能制造氧气、保持水土，还能让小动物有家住，就像地球的绿色保护伞。
+            </div>
+
+            <div class="question">Q：火灾后森林还能恢复吗？</div>
+            <div class="answer">
+                需要很长的时间，可能几十年到上百年，所以我们要好好保护它。就像种一棵树需要好几年才能长大！
+            </div>
+
+            <div class="question">Q：我们能做些什么保护森林？</div>
+            <div class="answer">
+                不乱扔垃圾、不破坏树木，还要提醒身边的人注意防火。就像爱护我们的小花园一样！
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>绿色家园共同守护，森林防火人人有责</p>
+            <p>数据来源：国家林业和草原局、应急管理部</p>
+        </div>
+    </div>
+</body>
+</html>

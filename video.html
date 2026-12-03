@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>科普视频</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4A90E2',
+                        secondary: '#34D399',
+                        dark: '#1F2937',
+                        light: '#F9FAFB'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+            }
+        #homeback {
+  padding: 10px 20px;
+ 
+  color: white;
+  text-align: center;
+  text-decoration: none;
+
+}
+
+#homeback a {
+  color: inherit;
+  text-decoration: none;
+}
+#homeback a:hover{
+  color:  #F5A623;
+}
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+    <!-- 导航栏 -->
+    <header class="bg-primary shadow-sm fixed top-0 left-0 right-0 z-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- 返回首页按钮 -->
+                <div class="absolute left-100">
+                    <div id="homeback"> <a href="index.html" class="flex items-center text-white " >
+                        <span class="font-medium">返回首页</span>
+                    </a></div>
+                   
+                </div>
+                
+                <!-- 标题居中 -->
+                <div class="flex-1 flex justify-center">
+                    <a href="#" class="flex items-center">
+                        <i class="fa fa-play-circle text-white text-2xl mr-2"style="margin-left: 100px;"></i>
+                        <span class="text-xl font-bold text-white" >科普视频</span>
+                    </a>
+                </div>
+                
+                <!-- 右侧空占位 -->
+                <div class="w-32"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-12">
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-900">灾害科普视频</h1>
+            <p class="mt-2 text-gray-600">了解灾害的预防和应对等</p>
+        </div>
+
+        <!-- 视频分类标签 - 改为可点击切换 -->
+        <div class="flex flex-wrap gap-3 mb-8">
+            <button class="category-btn px-4 py-2 bg-primary text-white rounded-full text-sm font-medium active" data-category="all">全部</button>
+            <button class="category-btn px-4 py-2 bg-gray-200 text-gray-700 rounded-full text-sm font-medium hover:bg-gray-300 transition-colors" data-category="earthquake">地震知识</button>
+            <button class="category-btn px-4 py-2 bg-gray-200 text-gray-700 rounded-full text-sm font-medium hover:bg-gray-300 transition-colors" data-category="hillfire">火灾知识</button>
+            <button class="category-btn px-4 py-2 bg-gray-200 text-gray-700 rounded-full text-sm font-medium hover:bg-gray-300 transition-colors" data-category="flood">洪水知识</button>
+            <button class="category-btn px-4 py-2 bg-gray-200 text-gray-700 rounded-full text-sm font-medium hover:bg-gray-300 transition-colors" data-category="rescue">应急救援</button>
+        </div>
+
+        <!-- 视频网格 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- 视频卡片1 -->
+            <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group card-hover" data-category="earthquake">
+                <div class="relative aspect-video">
+                    <video class="w-full h-full object-cover" poster="https://picsum.photos/id/1024/600/400" controls>
+                        <source src="videos/2.mp4" type="video/mp4">
+                        您的浏览器不支持HTML5视频播放。
+                    </video>
+                    <div class="absolute top-3 right-3 bg-black/70 text-white text-xs px-2 py-1 rounded">0:45</div>
+                </div>
+                <div class="p-5">
+                    <div class="flex items-center mb-3">
+                        <span class="bg-primary/10 text-primary text-xs font-bold px-3 py-1 rounded-full">地震知识</span>
+                        <span class="ml-auto text-gray-500 text-sm">
+                            <i class="fa fa-eye mr-1"></i> 24.5万
+                        </span>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 hover:text-primary transition-colors duration-200">每天认识一种花之——昙花</h3>
+                    <p class="mt-2 text-gray-600 text-sm line-clamp-2">了解昙花的知识，昙花的话语</p>
+                    <!-- 移除了<div class="mt-4 flex items-center"> -->
+                </div>
+            </div>
+
+            <!-- 视频卡片2 -->
+            <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group card-hover" data-category="hillfire">
+                <div class="relative aspect-video">
+                    <video class="w-full h-full object-cover" poster="https://picsum.photos/id/1060/600/400" controls>
+                        <source src="https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_2mb.mp4" type="video/mp4">
+                        您的浏览器不支持HTML5视频播放。
+                    </video>
+                    <div class="absolute top-3 right-3 bg-black/70 text-white text-xs px-2 py-1 rounded">18:20</div>
+                </div>
+                <div class="p-5">
+                    <div class="flex items-center mb-3">
+                        <span class="bg-secondary/10 text-secondary text-xs font-bold px-3 py-1 rounded-full">火灾知识</span>
+                        <span class="ml-auto text-gray-500 text-sm">
+                            <i class="fa fa-eye mr-1"></i> 18.7万
+                        </span>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 hover:text-primary transition-colors duration-200">遭遇森林火灾如何逃生</h3>
+                    <p class="mt-2 text-gray-600 text-sm line-clamp-2">学习正确的逃生技巧，包括判断风向、寻找安全区域和紧急避险方法。</p>
+                    <!-- 移除了<div class="mt-4 flex items-center"> -->
+                </div>
+            </div>
+
+            <!-- 视频卡片3 -->
+            <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group card-hover" data-category="flood">
+                <div class="relative aspect-video">
+                    <video class="w-full h-full object-cover" poster="https://picsum.photos/id/1025/600/400" controls>
+                        <source src="https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_5mb.mp4" type="video/mp4">
+                        您的浏览器不支持HTML5视频播放。
+                    </video>
+                    <div class="absolute top-3 right-3 bg-black/70 text-white text-xs px-2 py-1 rounded">22:15</div>
+                </div>
+                <div class="p-5">
+                    <div class="flex items-center mb-3">
+                        <span class="bg-primary/10 text-primary text-xs font-bold px-3 py-1 rounded-full">洪水知识</span>
+                        <span class="ml-auto text-gray-500 text-sm">
+                            <i class="fa fa-eye mr-1"></i> 32.1万
+                        </span>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 hover:text-primary transition-colors duration-200">森林火灾对生态系统的影响</h3>
+                    <p class="mt-2 text-gray-600 text-sm line-clamp-2">深入了解森林火灾对动植物、土壤和水资源的长期影响，以及生态恢复过程。</p>
+                    <!-- 移除了<div class="mt-4 flex items-center"> -->
+                </div>
+            </div>
+
+            <!-- 视频卡片4 -->
+            <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group card-hover" data-category="rescue">
+                <div class="relative aspect-video">
+                    <video class="w-full h-full object-cover" poster="https://picsum.photos/id/180/600/400" controls>
+                        <source src="https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_10mb.mp4" type="video/mp4">
+                        您的浏览器不支持HTML5视频播放。
+                    </video>
+                    <div class="absolute top-3 right-3 bg-black/70 text-white text-xs px-2 py-1 rounded">25:30</div>
+                </div>
+                <div class="p-5">
+                    <div class="flex items-center mb-3">
+                        <span class="bg-secondary/10 text-secondary text-xs font-bold px-3 py-1 rounded-full">应急救援</span>
+                        <span class="ml-auto text-gray-500 text-sm">
+                            <i class="fa fa-eye mr-1"></i> 15.3万
+                        </span>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 hover:text-primary transition-colors duration-200">森林火灾扑救与应急响应</h3>
+                    <p class="mt-2 text-gray-600 text-sm line-clamp-2">了解专业消防员如何应对森林火灾，包括灭火战术、消防设备和团队协作。</p>
+                    <!-- 移除了<div class="mt-4 flex items-center"> -->
+                </div>
+            </div>
+
+            <!-- 视频卡片5 -->
+            <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group card-hover" data-category="earthquake">
+                <div class="relative aspect-video">
+                    <video class="w-full h-full object-cover" poster="https://picsum.photos/id/1058/600/400" controls>
+                        <source src="https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_15mb.mp4" type="video/mp4">
+                        您的浏览器不支持HTML5视频播放。
+                    </video>
+                    <div class="absolute top-3 right-3 bg-black/70 text-white text-xs px-2 py-1 rounded">10:15</div>
+                </div>
+                <div class="p-5">
+                    <div class="flex items-center mb-3">
+                        <span class="bg-primary/10 text-primary text-xs font-bold px-3 py-1 rounded-full">儿童教育</span>
+                        <span class="ml-auto text-gray-500 text-sm">
+                            <i class="fa fa-eye mr-1"></i> 28.9万
+                        </span>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 hover:text-primary transition-colors duration-200">小朋友要牢记：森林火灾安全知识</h3>
+                    <p class="mt-2 text-gray-600 text-sm line-clamp-2">以动画形式向小朋友介绍森林火灾的危害和预防方法，适合亲子共同观看学习。</p>
+                    <!-- 移除了<div class="mt-4 flex items-center"> -->
+                </div>
+            </div>
+
+            <!-- 视频卡片6 -->
+            <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group card-hover" data-category="earthquake">
+                <div class="relative aspect-video">
+                    <video class="w-full h-full object-cover" poster="https://picsum.photos/id/1040/600/400" controls>
+                        <source src="https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_20mb.mp4" type="video/mp4">
+                        您的浏览器不支持HTML5视频播放。
+                    </video>
+                    <div class="absolute top-3 right-3 bg-black/70 text-white text-xs px-2 py-1 rounded">17:45</div>
+                </div>
+                <div class="p-5">
+                    <div class="flex items-center mb-3">
+                        <span class="bg-secondary/10 text-secondary text-xs font-bold px-3 py-1 rounded-full">地震知识</span>
+                        <span class="ml-auto text-gray-500 text-sm">
+                            <i class="fa fa-eye mr-1"></i> 14.2万
+                        </span>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 hover:text-primary transition-colors duration-200">卫星监测与森林火灾预警系统</h3>
+                    <p class="mt-2 text-gray-600 text-sm line-clamp-2">了解现代科技如何帮助我们提前发现森林火灾隐患，以及预警系统的工作原理。</p>
+                    <!-- 移除了<div class="mt-4 flex items-center"> -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-800 text-white py-6 mt-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-sm">© 2025科普视频平台</p>
+        </div>
+    </footer>
+
+
+    <script>
+        // 分类标签切换功能
+        document.addEventListener('DOMContentLoaded', function() {
+            const categoryBtns = document.querySelectorAll('.category-btn');
+            const videoCards = document.querySelectorAll('.card-hover');
+            
+            // 标签点击事件
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // 更新标签样式
+                    categoryBtns.forEach(b => {
+                        b.classList.remove('active', 'bg-primary', 'text-white');
+                        b.classList.add('bg-gray-200', 'text-gray-700');
+                    });
+                    btn.classList.add('active', 'bg-primary', 'text-white');
+                    btn.classList.remove('bg-gray-200', 'text-gray-700');
+                    
+                    // 过滤视频
+                    const category = btn.getAttribute('data-category');
+                    
+                    videoCards.forEach(card => {
+                        if (category === 'all' || card.getAttribute('data-category') === category) {
+                            card.style.display = 'block';
+                            // 添加淡入动画
+                            setTimeout(() => {
+                                card.style.opacity = '1';
+                                card.style.transform = 'translateY(0)';
+                            }, 50);
+                        } else {
+                            card.style.opacity = '0';
+                            card.style.transform = 'translateY(20px)';
+                            setTimeout(() => {
+                                card.style.display = 'none';
+                            }, 300);
+                        }
+                    });
+                });
+            });
+            
+            // 视频卡片悬停效果
+            videoCards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    const video = card.querySelector('video');
+                    if (video) video.play();
+                });
+                card.addEventListener('mouseleave', () => {
+                    const video = card.querySelector('video');
+                    if (video) video.pause();
+                });
+            });
+        });
+    </script>
+</body>
+</html>

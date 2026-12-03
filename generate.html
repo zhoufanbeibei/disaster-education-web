@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个性化防灾建议</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html, body, #container {
+            width: 100%;
+            height: 100%;
+        }
+        nav {
+            background-color: #4A90E2;
+            display: flex;
+            align-items: center;
+            padding: 10px 20px;
+            position: relative;
+            height: 70px;
+            justify-content: flex-start;
+        }
+        #homeback {
+            padding: 10px 20px;
+            color: white;
+            text-align: center;
+            margin-left: 15px;
+            text-decoration: none;
+            display: inline-block;
+            z-index: 1;
+            font-size: 1rem;
+        }
+        #homeback a {
+            color: inherit;
+            text-decoration: none;
+        }
+        #homeback a:hover{
+            color:  #F5A623;
+        }
+        #title {
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            color: #ffffff;
+            margin: 0;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 50%;
+        }
+        /* 移动端适配 */
+        @media (max-width: 600px) {
+            #title {
+                position: static;
+                transform: none;
+                margin-left: 20px;
+            }
+        }
+        #container{
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 30px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+        .input-container {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        input[type="text"], input[type="number"], select {
+            width: 100%;
+            padding: 12px;
+            box-sizing: border-box;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .result-container {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 6px;
+            display: none;
+        }
+        .error-container {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #ffebee;
+            color: #c62828;
+            border-radius: 6px;
+            display: none;
+        }
+        #loading {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+        }
+        #loading img {
+            width: 120px;
+            height: 120px;
+        }
+    </style>
+    <!-- 引入 marked 库 -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+     <!-- 引入 marked 库 - 备选CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/marked@4.2.16/marked.min.js"></script>
+    <!-- marked库加载检测 -->
+    <script>
+        if (typeof marked !== 'function') {
+            console.error('marked库加载失败！无法解析Markdown内容');
+            document.getElementById('error').innerHTML = '抱歉，Markdown解析组件加载失败，请刷新页面重试。';
+            document.getElementById('error').style.display = 'block';
+        }
+    </script>
+    <!-- 引入 axios 库 -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <!-- 备选 CDN 源 -->
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.4.0/dist/axios.min.js"></script>
+    <!-- 测试 axios 是否成功加载 -->
+    <script>
+        if (typeof axios === 'undefined') {
+            console.error('axios 加载失败！');
+            alert('抱歉，应用所需的资源加载失败，请检查网络连接并重试。');
+        }
+    </script>
+</head>
+<body>
+    <nav> 
+        <div id="homeback">
+            <a href="index.html">返回首页</a>
+        </div>
+        <div id="title">
+            <h1>个性化防灾建议</h1>
+        </div>
+    </nav>
+    <div id="container">
+        <div class="input-container">
+            <label for="address">请输入您的所在地：</label>
+            <input type="text" id="address" placeholder="例如：北京市海淀区中关村25号">
+        </div>
+        
+        <div class="input-container">
+            <label for="houseType">房屋类型：</label>
+            <select id="houseType">
+                <option value="">请选择房屋类型</option>
+                <option value="高层公寓">高层公寓</option>
+                <option value="多层住宅">多层住宅</option>
+                <option value="自建房">自建房</option>
+                <option value="平房">平房</option>
+                <option value="别墅">别墅</option>
+                <option value="其他">其他</option>
+            </select>
+        </div>
+        
+        <div class="input-container">
+            <label for="age">您的年龄：</label>
+            <input type="number" id="age" min="1" max="120" placeholder="您的年龄" style="width: 80px;">
+        </div>
+        
+        <div class="input-container">
+            <label for="specialCondition">特殊情况（如腿脚不便、有老人小孩等）：</label>
+            <input type="text" id="specialCondition" placeholder="如有特殊情况，请详细说明">
+        </div>
+        
+        <div class="input-container">
+            <button onclick="generateAdvice()">生成防灾建议</button>
+        </div>
+        
+        <div id="loading">
+            <img src="images/loading.gif" alt="Loading..." >
+            <p>正在生成建议，时间可能会有点长，请耐心等候...</p>
+        </div>
+        
+        <div id="result" class="result-container"></div>
+        <div id="error" class="error-container"></div>
+    </div>
+
+    <script>
+
+
+
+        async function generateAdvice() {
+
+            // 前置资源检测
+            if (typeof axios === 'undefined') {
+                document.getElementById('error').innerHTML = '获取防灾建议失败：axios库未加载，请刷新页面重试。';
+                document.getElementById('error').style.display = 'block';
+                return;
+            }
+
+            if (typeof marked === 'undefined') {
+                document.getElementById('error').innerHTML = '获取防灾建议失败：marked库未加载，请刷新页面重试。';
+                document.getElementById('error').style.display = 'block';
+                return;
+            }
+            
+
+            const addressInput = document.getElementById('address');
+            const houseTypeInput = document.getElementById('houseType');
+            const ageInput = document.getElementById('age');
+            const specialConditionInput = document.getElementById('specialCondition');
+            const resultDiv = document.getElementById('result');
+            const errorDiv = document.getElementById('error');
+            const loadingDiv = document.getElementById('loading');
+            
+            resultDiv.innerHTML = '';
+            resultDiv.style.display = 'none';
+            errorDiv.innerHTML = '';
+            errorDiv.style.display = 'none';
+            
+            loadingDiv.style.display = 'block';
+            
+            // 验证必填字段
+            if (!addressInput.value.trim() || !houseTypeInput.value.trim() || !ageInput.value.trim()) {
+                errorDiv.innerHTML = '请填写完整信息：家庭住址、房屋类型和年龄';
+                errorDiv.style.display = 'block';
+                loadingDiv.style.display = 'none';
+                return;
+            }
+        
+            // API配置
+            const url = '/api/plan';
+
+            const data = {
+                 input: {
+            prompt: `我所在城市是：${addressInput.value}，我的年龄是${ageInput.value}岁，我所住的房屋类型是${houseTypeInput.value}，我具有以下特殊情况：${specialConditionInput.value}。`,
+           
+        },
+                parameters: {},
+                debug: {}
+            };
+
+            try {
+                const response = await axios.post(url, data, {
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (response.status === 200) {
+                    const markdownContent = response.data.output.text;
+                    // 使用 marked 将 Markdown 转换为 HTML
+                    if (typeof marked === 'object' && typeof marked.marked === 'function') {
+                        const htmlContent = marked.marked(markdownContent);
+                        resultDiv.innerHTML = `
+                            <h2>您的个性化防灾建议</h2>
+                            <div>${htmlContent}</div>
+                        `;
+                    } else {
+                        const htmlContent = marked(markdownContent);
+                        resultDiv.innerHTML = `
+                            <h2>您的个性化防灾建议</h2>
+                            <div>${htmlContent}</div>
+                        `;
+                    }
+                    resultDiv.style.display = 'block';
+                } else {
+                    errorDiv.innerHTML = `获取防灾建议失败：request_id=${response.headers['request_id']}, code=${response.status}, message=${response.data.message}`;
+                    errorDiv.style.display = 'block';
+                }
+            } catch (error) {
+                errorDiv.innerHTML = `获取防灾建议失败：${error.message}`;
+                if (error.response) {
+                    errorDiv.innerHTML += `<br>Response status: ${error.response.status}<br>Response data: ${JSON.stringify(error.response.data, null, 2)}`;
+                }
+                errorDiv.style.display = 'block';
+            } finally {
+                loadingDiv.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
